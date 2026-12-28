@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   ...(site.dominio && { metadataBase: new URL(site.dominio), alternates: { canonical: "/" } }),
   openGraph: { title: titulo, description: descricao, locale: "pt_BR", type: "website", siteName: "FBK" },
 };
-export const viewport: Viewport = { themeColor: "#15100c" };
+export const viewport: Viewport = { themeColor: "#15100c", viewportFit: "cover" };
 
 const negocio = {
   "@context": "https://schema.org",

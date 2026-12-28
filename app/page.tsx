@@ -32,7 +32,7 @@ const topicos: [string, string][] = [
 ];
 /** Recortes da foto que se encaixam, um por etapa: esquerda, topo, largura e altura em %. */
 const pecas = [[0, 0, 34, 38], [34, 0, 32, 30], [66, 0, 34, 42], [0, 38, 34, 30], [34, 30, 32, 38], [66, 42, 34, 26], [0, 68, 50, 32], [50, 68, 50, 32]];
-const mosaico: [NomeFoto, string][] = [["ferri-estante", "Ferri"], ["divino-loja", "Divino Fogão"], ["total-quarto", "Hospital Total Health"], ["casa-aparador", "Residencial"], ["ferri-balcao", "Ferri"]];
+const mosaico: [NomeFoto, string, string][] = [["ferri-estante", "Ferri", "ferri"], ["divino-loja", "Divino Fogão", "divino-fogao"], ["total-quarto", "Hospital Total Health", "total-health"], ["casa-aparador", "Residencial", "casas"], ["ferri-balcao", "Ferri", "ferri"]];
 
 export default function Home() {
   return (
@@ -85,7 +85,7 @@ export default function Home() {
         <section className="projetos escuro" id="projetos">
           <div className="projetos-topo"><h2>Garantia de alto padrão em todos os projetos.</h2><p>Restaurante, loja, hospital e casa. Cada um com um uso, todos com o mesmo cuidado.</p></div>
           <div className="mosaico">
-            {mosaico.map(([f, n]) => <a key={f} href="/projetos/"><Foto f={f} /><span>{n}</span></a>)}
+            {mosaico.map(([f, n, id], i) => <a key={f} href={`/projetos/#${id}`} style={{ "--i": i } as React.CSSProperties}><Foto f={f} /><span>{n}</span></a>)}
           </div>
           <div className="acoes"><Zap msg="Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.">Quero um projeto assim</Zap><a className="ligacao" href="/projetos/">Ver todos os projetos</a></div>
         </section>
@@ -97,12 +97,12 @@ export default function Home() {
               <h2>O que a FBK faz</h2>
               <div className="amb-botoes">{ambientes.map((a, i) => <IrParaPasso key={a.nome} i={i} n={ambientes.length}>{a.nome}</IrParaPasso>)}</div>
             </div>
-            {ambientes.map((a, i) => (
+            <div className="amb-faixa" data-faixa>{ambientes.map((a, i) => (
               <article key={a.nome} className={"amb a" + i}>
                 <Foto f={a.foto} />
                 <div><h3>{a.nome}</h3><p>{a.texto}</p><p className="itens">{a.itens}</p><Zap msg={a.msg}>{a.botao}</Zap></div>
               </article>
-            ))}
+            ))}</div>
           </div>
         </section>
 
@@ -132,7 +132,7 @@ export default function Home() {
               <h2>Você sabe a data de cada etapa antes de começar.</h2>
               <ol className="etapas">
                 {etapas.map(([t, d], i) => (
-                  <li key={t} data-i={i}>
+                  <li key={t} data-i={i} style={{ "--n": i + 1 } as React.CSSProperties}>
                     <b aria-hidden="true"><span>{i + 1}</span><svg viewBox="0 0 24 24"><path pathLength={1} d="m5 12.5 4.6 4.6L19 7.5" /></svg></b>
                     <h3><IrParaPasso i={i} n={etapas.length + 1}>{t}</IrParaPasso></h3>
                     <div className="dobra"><p>{d}</p></div>

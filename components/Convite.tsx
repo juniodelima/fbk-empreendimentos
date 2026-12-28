@@ -1,6 +1,8 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { linkWhatsApp } from "@/site.config";
+import { Barra } from "./Barra";
+import { puxarParaFechar } from "./puxar";
 import { IconeZap, Zap } from "./Zap";
 
 /** Segundos no site até a janela de convite aparecer (uma vez por visita). */
@@ -50,8 +52,10 @@ export function Convite() {
   }, []);
 
   const fechar = () => janela.current?.close();
+  const puxar = useMemo(() => puxarParaFechar(() => janela.current?.close()), []);
   return (
     <>
+      <Barra />
       <div className="flutuante">
         {balao && (
           <div className="balao" data-fase={balao}>
@@ -65,7 +69,7 @@ export function Convite() {
         )}
         <a className="flutuante-botao" href={linkWhatsApp()} target="_blank" rel="noopener" aria-label="Conversar com a FBK no WhatsApp"><IconeZap /></a>
       </div>
-      <dialog ref={janela} className="janela" tabIndex={-1} aria-labelledby="janela-titulo" onClick={(e) => e.target === e.currentTarget && fechar()}>
+      <dialog ref={janela} {...puxar} className="janela" tabIndex={-1} aria-labelledby="janela-titulo" onClick={(e) => e.target === e.currentTarget && fechar()}>
         <div>
           <button type="button" className="janela-x" aria-label="Fechar" onClick={fechar}>×</button>
           <h2 id="janela-titulo">Gostaríamos de conhecer o seu projeto</h2>

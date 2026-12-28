@@ -29,8 +29,8 @@ export default function Projetos() {
         <div className="pagina-topo">
           <h1>Projetos da FBK</h1>
           <p>Da cozinha de casa à recepção de hospital. Toque em qualquer foto para ampliar.</p>
-          <nav aria-label="Projetos">{grupos.map((g) => <a key={g.id} href={"#" + g.id}>{g.nome}</a>)}</nav>
         </div>
+        <nav className="filtros" aria-label="Projetos">{grupos.map((g) => <a key={g.id} href={"#" + g.id}>{g.nome}</a>)}</nav>
         {grupos.map((g) => (
           <section key={g.id} id={g.id} className="grupo">
             <div className="grupo-texto"><h2>{g.nome}</h2><p>{g.texto}</p></div>
