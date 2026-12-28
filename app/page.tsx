@@ -59,7 +59,7 @@ export default function Home() {
               <div className="abertura-texto">
                 <h1>Móveis planejados de alto padrão em Brasília DF</h1>
                 <div className="acoes">
-                  <Zap className="grande-botao pulsa">Quero meu projeto</Zap>
+                  <Zap className="grande-botao pulsa">Solicitar orçamento</Zap>
                   <a className="ligacao" href="#empresa">Conhecer a FBK</a>
                 </div>
               </div>
@@ -83,7 +83,7 @@ export default function Home() {
 
         {/* 3. Projetos */}
         <section className="projetos escuro" id="projetos">
-          <div className="projetos-topo"><h2>Eles abriram as portas para a FBK.</h2><p>Restaurante, loja, hospital e casa. Cada um com um uso, todos com o mesmo cuidado.</p></div>
+          <div className="projetos-topo"><h2>Garantia de alto padrão em todos os projetos.</h2><p>Restaurante, loja, hospital e casa. Cada um com um uso, todos com o mesmo cuidado.</p></div>
           <div className="mosaico">
             {mosaico.map(([f, n]) => <a key={f} href="/projetos/"><Foto f={f} /><span>{n}</span></a>)}
           </div>
@@ -121,7 +121,7 @@ export default function Home() {
               <div><h3>Ferragem que trabalha todo dia</h3><p>Corrediças, aramados e dobradiças são a parte que você não vê e mais usa. Eles entram na conversa desde o projeto.</p></div>
               <div><h3>Peça protegida até a sua casa</h3><p>Depois de prontas, as peças são separadas e embaladas antes de seguir para a montagem.</p></div>
             </div>
-            <Zap msg="Olá! Vi no site como a FBK produz e quero um orçamento.">Pedir um orçamento</Zap>
+            <Zap msg="Olá! Vi no site como a FBK produz e quero um orçamento.">Solicitar orçamento</Zap>
           </div>
         </section>
 

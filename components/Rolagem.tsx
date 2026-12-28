@@ -36,14 +36,13 @@ export function Rolagem() {
     addEventListener("scroll", pedir, { passive: true });
     addEventListener("resize", pedir);
 
-    const video = document.querySelector<HTMLVideoElement>("video[data-auto]");
-    const obs = new IntersectionObserver(([e]) => {
-      if (!video) return;
+    const obs = new IntersectionObserver((es) => es.forEach((e) => {
+      const video = e.target as HTMLVideoElement;
       if (e.isIntersecting && !video.poster) video.poster = video.dataset.poster!;
       if (!anima) return;
       e.isIntersecting ? video.play().catch(() => {}) : video.pause();
-    }, { rootMargin: "600px" });
-    if (video) obs.observe(video);
+    }), { rootMargin: "300px" });
+    document.querySelectorAll("video[data-auto]").forEach((v) => obs.observe(v));
 
     // Blocos que surgem quando entram na tela
     const surge = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visto"); surge.unobserve(e.target); } }), { rootMargin: "0px 0px -18% 0px" });

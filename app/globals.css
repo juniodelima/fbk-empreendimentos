@@ -398,3 +398,15 @@ html:not([data-rolou]) body:has(.abertura) .topo[data-aberto=false] .topo-logo{o
   .anima .amb::after{background:linear-gradient(0deg,#15100c 44%,#15100ccc 58%,#15100c00 78%),linear-gradient(180deg,#15100cd9,#15100c00 30%)}
   .anima .amb .itens{display:none}
 }
+
+/* projeto com vídeo ao lado da foto */
+.com-video{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:14px}
+.com-video video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--cacau)}
+.com-video .galeria{height:100%}
+.com-video .galeria button{height:100%}
+@media (max-width:860px){
+  .com-video{grid-template-columns:minmax(0,1fr)}
+  .com-video .galeria,.com-video .galeria button{height:auto}
+  .com-video .galeria img{height:auto;aspect-ratio:auto}
+}
+@media (min-width:861px){.com-video .galeria{position:relative}.com-video .galeria button{position:absolute;inset:0}}

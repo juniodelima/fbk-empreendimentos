@@ -13,7 +13,7 @@ export function Topo() {
       <nav id="menu" aria-label="Principal" onClick={(e) => (e.target as HTMLElement).tagName === "A" && setAberto(false)}>
         {itens.map(([n, h]) => <a key={h} href={h}>{n}</a>)}
       </nav>
-      <Zap className="pequeno">Fazer orçamento</Zap>
+      <Zap className="pequeno">Solicitar orçamento</Zap>
       <button type="button" className="menu" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(!aberto)}>{aberto ? "Fechar" : "Menu"}</button>
     </header>
   );
