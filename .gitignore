@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+
+# Material bruto da FBK: fica só no computador (repositório público)
+/*.jpg
+/*.jpeg
+/*.mp4
+/*.pdf
+/PROMPT-SITE-FBK.md
+/capturas/
