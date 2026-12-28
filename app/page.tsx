@@ -1,4 +1,5 @@
 import { Formulario } from "@/components/Formulario";
+import { Logo } from "@/components/Logo";
 import { IrParaPasso, Rolagem } from "@/components/Rolagem";
 import { Rodape } from "@/components/Rodape";
 import { Topo } from "@/components/Topo";
@@ -15,6 +16,12 @@ const Cozinha = ({ v, alt = "", cedo }: { v: "dia" | "noite" | "traco"; alt?: st
   </picture>
 );
 
+const empresariais = [
+  { id: "ferri", nome: "Ferri", tipo: "Loja", itens: "Estante, balcão e vitrine", foto: "ferri-estante" },
+  { id: "divino-fogao", nome: "Divino Fogão", tipo: "Restaurante", itens: "Balcões, buffet e teto", foto: "divino-buffet" },
+  { id: "total-health", nome: "Total Health", tipo: "Hospital", itens: "Recepção e quartos", foto: "total-painel" },
+  { id: "empresas", nome: "Escritórios", tipo: "Corporativo", itens: "Reunião e armários", foto: "escritorio" },
+];
 const mosaico: [NomeFoto, string][] = [["ferri-estante", "Ferri"], ["divino-loja", "Divino Fogão"], ["total-quarto", "Hospital Total Health"], ["casa-aparador", "Residencial"], ["ferri-fachada", "Ferri"]];
 
 export default function Home() {
@@ -25,16 +32,27 @@ export default function Home() {
       <Topo />
       <main id="conteudo">
         {/* 1. A cozinha acende */}
-        <section className="abertura" data-cena>
+        <section className="abertura" data-cena data-passos={2}>
           <div className="preso">
             <Cozinha v="noite" cedo alt="Cozinha planejada da FBK em grafite e madeira, com luz embutida" />
             <Cozinha v="dia" cedo />
-            <div className="abertura-texto">
-              <h1>A marcenaria dos grandes projetos, agora na sua casa.</h1>
-              <p>Móveis planejados de alto padrão em Brasília, feitos com o mesmo profissionalismo que a FBK levou ao Divino Fogão, à Ferri e ao Hospital Total Health.</p>
-              <div className="acoes">
-                <a className="botao" href={zap} target="_blank" rel="noopener">Quero meu projeto</a>
-                <a className="ligacao" href="#empresa">Conhecer a FBK</a>
+            <div className="abertura-tela">
+              <nav className="atalhos" aria-label="Projetos empresariais">
+                {empresariais.map((e) => (
+                  <a key={e.id} href={`/projetos/#${e.id}`}>
+                    <img src={`/fotos/${e.foto}-mini.webp`} alt="" width={280} height={280} />
+                    <span><strong>{e.nome}</strong>{e.tipo}<br />{e.itens}</span>
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" /><path d="M12 20h15m-6-6 6 6-6 6" /></svg>
+                  </a>
+                ))}
+              </nav>
+              <div className="abertura-marca"><Logo /></div>
+              <div className="abertura-texto">
+                <h1>Móveis planejados de alto padrão em Brasília DF</h1>
+                <div className="acoes">
+                  <a className="botao" href={zap} target="_blank" rel="noopener">Quero meu projeto</a>
+                  <a className="ligacao" href="#empresa">Conhecer a FBK</a>
+                </div>
               </div>
             </div>
           </div>
@@ -47,10 +65,10 @@ export default function Home() {
             <div data-flutua><Foto f="casa-bar" /></div>
           </div>
           <div className="empresa-texto">
-            <h2>Uma marcenaria que trata cada casa como única.</h2>
+            <h2>A marcenaria dos grandes projetos, agora na sua casa.</h2>
             <p className="grande">A FBK Empreendimentos cria móveis planejados de alto padrão para casas e empresas em Brasília.</p>
             <p>Nosso propósito é simples de explicar: atendimento personalizado, intimista, um cliente de cada vez. Você não escolhe um módulo de catálogo e tenta encaixar na parede. A gente parte do seu espaço, da sua rotina e do seu gosto, e o móvel nasce daí.</p>
-            <p>Foi assim em restaurante, loja e hospital, lugares onde o móvel é usado o dia inteiro e não há espaço para improviso. É esse cuidado que levamos para a sua cozinha, a sua sala e o seu quarto.</p>
+            <p>Foi assim no Divino Fogão, na Ferri e no Hospital Total Health, lugares onde o móvel é usado o dia inteiro e não há espaço para improviso. É esse cuidado que levamos para a sua cozinha, a sua sala e o seu quarto.</p>
             <dl>
               <div><dt>O que fazemos</dt><dd>Projeto, medição, fabricação, montagem e pós-venda de móveis sob medida.</dd></div>
               <div><dt>Para quem</dt><dd>Quem está construindo, reformando ou mobiliando, e empresas que recebem público.</dd></div>
