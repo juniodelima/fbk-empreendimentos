@@ -11,7 +11,7 @@ export const site = {
   geo: { lat: -15.8033361, lng: -47.9660301 },
 
   /** Fábrica parceira. Trocar aqui muda o nome no site todo. */
-  fabrica: "Inova Ambientes" as string | null,
+  fabrica: "Futura Ambientes" as string | null,
 
   dominio: null as string | null, // ex.: "https://seudominio.com.br"
   email: null as string | null,
