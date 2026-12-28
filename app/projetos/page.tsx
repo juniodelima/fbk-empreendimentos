@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { Convite } from "@/components/Convite";
 import { Galeria } from "@/components/Galeria";
 import { Rodape } from "@/components/Rodape";
 import { Rolagem } from "@/components/Rolagem";
 import { Topo } from "@/components/Topo";
+import { Zap } from "@/components/Zap";
 import { fotos, type NomeFoto } from "@/conteudo";
-import { linkWhatsApp } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Projetos de Móveis Planejados em Brasília | FBK",
-  description: "Veja cozinhas, salas, closets e os projetos da FBK para Divino Fogão, Ferri e Hospital Total Health. Marcenaria sob medida em Brasília.",
+  description: "Veja cozinhas, salas, closets e os projetos da FBK para Divino Fogão, Ferri e Hospital Total Health. Móveis de alto padrão em Brasília.",
 };
 
 const grupos: { id: string; nome: string; texto: string; f: NomeFoto[] }[] = [
@@ -36,9 +37,10 @@ export default function Projetos() {
             <Galeria fotos={g.f.map((n) => fotos[n])} />
           </section>
         ))}
-        <div className="pagina-fim"><h2>O próximo pode ser o seu.</h2><a className="botao" href={linkWhatsApp("Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.")} target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
+        <div className="pagina-fim"><h2>O próximo pode ser o seu.</h2><Zap className="grande-botao pulsa" msg="Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.">Conversar no WhatsApp</Zap></div>
       </main>
       <Rodape />
+      <Convite />
       <Rolagem />
     </>
   );

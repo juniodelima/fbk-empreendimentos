@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
-import { linkWhatsApp } from "@/site.config";
 import { Logo } from "./Logo";
+import { Zap } from "./Zap";
 
-const itens = [["A empresa", "/#empresa"], ["Ambientes", "/#ambientes"], ["Fábrica", "/#fabrica"], ["Como funciona", "/#processo"], ["Projetos", "/projetos/"], ["Dúvidas", "/#duvidas"]];
+const itens = [["A empresa", "/#empresa"], ["Projetos", "/projetos/"], ["Ambientes", "/#ambientes"], ["Fábrica", "/#fabrica"], ["Como funciona", "/#processo"], ["Dúvidas", "/#duvidas"]];
 
 export function Topo() {
   const [aberto, setAberto] = useState(false);
@@ -13,7 +13,7 @@ export function Topo() {
       <nav id="menu" aria-label="Principal" onClick={(e) => (e.target as HTMLElement).tagName === "A" && setAberto(false)}>
         {itens.map(([n, h]) => <a key={h} href={h}>{n}</a>)}
       </nav>
-      <a className="botao pequeno" href={linkWhatsApp()} target="_blank" rel="noopener">Fazer orçamento</a>
+      <Zap className="pequeno">Fazer orçamento</Zap>
       <button type="button" className="menu" aria-expanded={aberto} aria-controls="menu" onClick={() => setAberto(!aberto)}>{aberto ? "Fechar" : "Menu"}</button>
     </header>
   );

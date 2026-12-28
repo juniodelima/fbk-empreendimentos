@@ -1,7 +1,7 @@
 "use client";
 import { useEffect } from "react";
 
-/** Liga a rolagem às cenas: cada [data-cena] recebe --p de 0 a 1 e o passo atual. */
+/** Liga a rolagem às cenas: cada [data-cena] recebe --p de 0 a 1 e o passo atual; dentro dela, cada [data-i] recebe o estado feito, atual ou espera. */
 export function Rolagem() {
   useEffect(() => {
     const raiz = document.documentElement;
@@ -20,9 +20,11 @@ export function Rolagem() {
         const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - h)));
         c.style.setProperty("--p", p.toFixed(4));
         const n = Number(c.dataset.passos);
-        if (n) c.dataset.passo = String(Math.min(n - 1, Math.floor(p * n)));
-        const trilho = c.querySelector<HTMLElement>("[data-trilho]");
-        if (trilho) c.style.setProperty("--x", `${-p * Math.max(0, trilho.scrollWidth - innerWidth)}px`);
+        if (!n) continue;
+        const passo = String(Math.min(n - 1, Math.floor(p * n)));
+        if (c.dataset.passo === passo) continue;
+        c.dataset.passo = passo;
+        for (const e of c.querySelectorAll<HTMLElement>("[data-i]")) e.dataset.estado = e.dataset.i! < passo ? "feito" : e.dataset.i === passo ? "atual" : "espera";
       }
       for (const f of flutuam) {
         const r = f.parentElement!.getBoundingClientRect();
@@ -42,7 +44,11 @@ export function Rolagem() {
       e.isIntersecting ? video.play().catch(() => {}) : video.pause();
     }, { rootMargin: "600px" });
     if (video) obs.observe(video);
-    return () => { removeEventListener("scroll", pedir); removeEventListener("resize", pedir); cancelAnimationFrame(id); obs.disconnect(); };
+
+    // Blocos que surgem quando entram na tela
+    const surge = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visto"); surge.unobserve(e.target); } }), { rootMargin: "0px 0px -18% 0px" });
+    document.querySelectorAll("[data-surge]").forEach((e) => surge.observe(e));
+    return () => { surge.disconnect(); removeEventListener("scroll", pedir); removeEventListener("resize", pedir); cancelAnimationFrame(id); obs.disconnect(); };
   }, []);
   return null;
 }
@@ -51,6 +57,7 @@ export function Rolagem() {
 export function IrParaPasso({ i, n, children }: { i: number; n: number; children: React.ReactNode }) {
   return (
     <button type="button" className={`passo-botao b${i}`} onClick={(e) => {
+      if (!document.documentElement.classList.contains("anima")) return;
       const c = e.currentTarget.closest<HTMLElement>("[data-cena]")!;
       scrollTo({ top: c.offsetTop + ((i + 0.5) / n) * (c.offsetHeight - innerHeight), behavior: "smooth" });
     }}>{children}</button>

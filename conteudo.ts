@@ -5,7 +5,7 @@ export const fotos = {
   "ferri-estante": { src: "ferri-estante", alt: "Estante de madeira com nichos iluminados na loja Ferri", w: 1200, h: 928 },
   "ferri-vitrine": { src: "ferri-vitrine", alt: "Expositor de madeira integrado à vitrine da Ferri", w: 1200, h: 1312 },
   "ferri-balcao": { src: "ferri-balcao", alt: "Balcão de atendimento em madeira com o nome Ferri vazado", w: 1197, h: 1500 },
-  "ferri-prateleiras": { src: "ferri-prateleiras", alt: "Estante com estrutura metálica preta e prateleiras de madeira na Ferri", w: 1200, h: 928 },
+  "ferri-prateleiras": { src: "ferri-prateleiras", alt: "Estante com estrutura metálica preta e prateleiras de madeira iluminadas na Ferri", w: 1120, h: 960 },
   "divino-loja": { src: "divino-loja", alt: "Loja Divino Fogão com balcão ripado e parede verde", w: 1600, h: 1020 },
   "divino-buffet": { src: "divino-buffet", alt: "Buffet em madeira ripada do restaurante Divino Fogão", w: 1197, h: 1500 },
   "divino-teto": { src: "divino-teto", alt: "Teto com treliça de madeira e iluminação no Divino Fogão", w: 1008, h: 992 },
@@ -27,13 +27,12 @@ export const fotos = {
 
 export type NomeFoto = keyof typeof fotos;
 
-export const ambientes: { nome: string; foto: NomeFoto; texto: string; itens: string }[] = [
-  { nome: "Cozinhas", foto: "cozinha-dia", texto: "Tudo ao alcance, nada sobrando. Desenhamos a cozinha a partir da sua rotina: onde você prepara, onde guarda e por onde a família passa.", itens: "Armários, gavetões, nichos iluminados, ilhas e bancadas" },
-  { nome: "Salas e jantar", foto: "sala", texto: "Painéis, estantes e aparadores que organizam a sala e dão unidade ao ambiente, sem roubar o espaço de quem vive nele.", itens: "Painéis ripados, estantes, racks e aparadores" },
-  { nome: "Bares e adegas", foto: "casa-bar", texto: "O canto da casa que faz a visita perguntar quem fez. Curvas, vidro e luz no lugar certo para receber bem.", itens: "Bares, adegas embutidas, cristaleiras e prateleiras suspensas" },
-  { nome: "Closets", foto: "casa-closet", texto: "Um lugar certo para cada peça. O closet é dividido conforme o que você realmente guarda, e a manhã começa mais leve.", itens: "Portas de correr, espelhos, gaveteiros e araras" },
-  { nome: "Quartos", foto: "casa-penteadeira", texto: "Penteadeira, cama, armário e cabeceira pensados como um conjunto só, na medida exata da parede.", itens: "Penteadeiras, cabeceiras, armários e painéis com LED" },
-  { nome: "Empresas", foto: "ferri-balcao", texto: "Balcões, expositores e recepções que apresentam a sua marca antes da primeira conversa.", itens: "Lojas, restaurantes, clínicas, hospitais e escritórios" },
+export const ambientes: { nome: string; foto: NomeFoto; texto: string; itens: string; botao: string; msg: string }[] = [
+  { nome: "Cozinhas", foto: "cozinha-dia", texto: "Tudo ao alcance, nada sobrando. Desenhamos a cozinha a partir da sua rotina: onde você prepara, onde guarda e por onde a família passa.", itens: "Armários, gavetões, nichos iluminados, ilhas e bancadas", botao: "Quero minha cozinha", msg: "Olá! Vi o site da FBK e quero conversar sobre uma cozinha planejada." },
+  { nome: "Bares e adegas", foto: "casa-bar", texto: "O canto da casa que faz a visita perguntar quem fez. Curvas, vidro e luz no lugar certo para receber bem.", itens: "Bares, adegas embutidas, cristaleiras e prateleiras suspensas", botao: "Quero meu bar", msg: "Olá! Vi o site da FBK e quero conversar sobre um bar ou adega." },
+  { nome: "Closets", foto: "casa-closet", texto: "Um lugar certo para cada peça. O closet é dividido conforme o que você realmente guarda, e a manhã começa mais leve.", itens: "Portas de correr, espelhos, gaveteiros e araras", botao: "Quero meu closet", msg: "Olá! Vi o site da FBK e quero conversar sobre um closet planejado." },
+  { nome: "Quartos", foto: "casa-penteadeira", texto: "Penteadeira, cama, armário e cabeceira pensados como um conjunto só, na medida exata da parede.", itens: "Penteadeiras, cabeceiras, armários e painéis com LED", botao: "Quero meu quarto", msg: "Olá! Vi o site da FBK e quero conversar sobre um quarto planejado." },
+  { nome: "Empresas", foto: "ferri-balcao", texto: "Balcões, expositores e recepções que apresentam a sua marca antes da primeira conversa.", itens: "Lojas, restaurantes, clínicas, hospitais e escritórios", botao: "Quero para minha empresa", msg: "Olá! Vi o site da FBK e quero conversar sobre móveis para a minha empresa." },
 ];
 
 export const etapas = [

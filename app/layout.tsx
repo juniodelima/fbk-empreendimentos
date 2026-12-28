@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { DesenhoZap } from "@/components/Zap";
 import { site } from "@/site.config";
 import "./globals.css";
 
 const titulo = "Móveis Planejados de Alto Padrão em Brasília | FBK";
-const descricao = "Móveis planejados sob medida em Brasília. A marcenaria que atendeu Divino Fogão, Ferri e Total Health, agora na sua casa. Fale com a FBK.";
+const descricao = "Móveis planejados sob medida em Brasília. A FBK atendeu Divino Fogão, Ferri e Total Health e agora leva o alto padrão à sua casa. Fale com a FBK.";
 
 export const metadata: Metadata = {
   title: titulo,
@@ -38,6 +39,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: 'matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("anima")' }} />
       </head>
       <body>
+        <DesenhoZap />
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(negocio) }} />
       </body>

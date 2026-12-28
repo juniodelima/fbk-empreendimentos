@@ -1,15 +1,17 @@
-import { Formulario } from "@/components/Formulario";
+import { Convite } from "@/components/Convite";
 import { Logo } from "@/components/Logo";
 import { IrParaPasso, Rolagem } from "@/components/Rolagem";
 import { Rodape } from "@/components/Rodape";
+import { Topicos } from "@/components/Topicos";
 import { Topo } from "@/components/Topo";
+import { Zap } from "@/components/Zap";
 import { ambientes, duvidas, etapas, fotos, type NomeFoto } from "@/conteudo";
-import { linkMapa, linkWhatsApp, site } from "@/site.config";
+import { site } from "@/site.config";
 
 const Foto = ({ f, className }: { f: NomeFoto; className?: string }) => (
   <img className={className} src={`/fotos/${f}.webp`} alt={fotos[f].alt} width={fotos[f].w} height={fotos[f].h} loading="lazy" />
 );
-const Cozinha = ({ v, alt = "", cedo }: { v: "dia" | "noite" | "traco"; alt?: string; cedo?: boolean }) => (
+const Cozinha = ({ v, alt = "", cedo }: { v: "dia" | "noite"; alt?: string; cedo?: boolean }) => (
   <picture className={"camada " + v}>
     <source media="(max-aspect-ratio: 1/1)" srcSet={`/fotos/cozinha-${v}-celular.webp`} />
     <img src={`/fotos/cozinha-${v}.webp`} alt={alt} width={2400} height={1598} {...(cedo ? { fetchPriority: v === "noite" ? "high" : "low" } : { loading: "lazy" })} />
@@ -22,10 +24,17 @@ const empresariais = [
   { id: "total-health", nome: "Total Health", tipo: "Hospital", itens: "Recepção e quartos", foto: "total-painel" },
   { id: "empresas", nome: "Escritórios", tipo: "Corporativo", itens: "Reunião e armários", foto: "escritorio" },
 ];
+const topicos: [string, string][] = [
+  ["Feito só para você", "Nada de módulo de catálogo. O móvel nasce do seu espaço, da sua rotina e do seu gosto."],
+  ["Escolhido por quem exige muito", "Divino Fogão, Ferri e Hospital Total Health têm móveis da FBK, em lugares de uso intenso."],
+  ["Do desenho ao pós-venda", "Projeto, medição, fabricação, montagem e pós-venda. Você resolve tudo com a FBK."],
+  ["Uma pessoa cuida do seu projeto", `${site.responsavel} acompanha você do primeiro desenho ao check-list de entrega.`],
+];
+/** Recortes da foto que se encaixam, um por etapa: esquerda, topo, largura e altura em %. */
+const pecas = [[0, 0, 34, 38], [34, 0, 32, 30], [66, 0, 34, 42], [0, 38, 34, 30], [34, 30, 32, 38], [66, 42, 34, 26], [0, 68, 50, 32], [50, 68, 50, 32]];
 const mosaico: [NomeFoto, string][] = [["ferri-estante", "Ferri"], ["divino-loja", "Divino Fogão"], ["total-quarto", "Hospital Total Health"], ["casa-aparador", "Residencial"], ["ferri-fachada", "Ferri"]];
 
 export default function Home() {
-  const zap = linkWhatsApp();
   return (
     <>
       <a className="pular" href="#conteudo">Ir para o conteúdo</a>
@@ -50,7 +59,7 @@ export default function Home() {
               <div className="abertura-texto">
                 <h1>Móveis planejados de alto padrão em Brasília DF</h1>
                 <div className="acoes">
-                  <a className="botao" href={zap} target="_blank" rel="noopener">Quero meu projeto</a>
+                  <Zap className="grande-botao pulsa">Quero meu projeto</Zap>
                   <a className="ligacao" href="#empresa">Conhecer a FBK</a>
                 </div>
               </div>
@@ -60,38 +69,25 @@ export default function Home() {
 
         {/* 2. Quem é a FBK */}
         <section className="empresa claro" id="empresa">
-          <div className="empresa-fotos">
-            <div><Foto f="casa-aparador" /></div>
-            <div data-flutua><Foto f="casa-bar" /></div>
+          <div className="empresa-fotos" data-surge>
+            <div><Foto f="ferri-prateleiras" /></div>
+            <div data-flutua><Foto f="casa-aparador" /></div>
           </div>
-          <div className="empresa-texto">
-            <h2>A marcenaria dos grandes projetos, agora na sua casa.</h2>
-            <p className="grande">A FBK Empreendimentos cria móveis planejados de alto padrão para casas e empresas em Brasília.</p>
-            <p>Nosso propósito é simples de explicar: atendimento personalizado, intimista, um cliente de cada vez. Você não escolhe um módulo de catálogo e tenta encaixar na parede. A gente parte do seu espaço, da sua rotina e do seu gosto, e o móvel nasce daí.</p>
-            <p>Foi assim no Divino Fogão, na Ferri e no Hospital Total Health, lugares onde o móvel é usado o dia inteiro e não há espaço para improviso. É esse cuidado que levamos para a sua cozinha, a sua sala e o seu quarto.</p>
-            <dl>
-              <div><dt>O que fazemos</dt><dd>Projeto, medição, fabricação, montagem e pós-venda de móveis sob medida.</dd></div>
-              <div><dt>Para quem</dt><dd>Quem está construindo, reformando ou mobiliando, e empresas que recebem público.</dd></div>
-              <div><dt>Quem atende você</dt><dd>{site.responsavel}, do primeiro desenho ao check-list de entrega.</dd></div>
-            </dl>
+          <div className="empresa-texto" data-surge>
+            <h2>Móveis de alto padrão para indústrias, empresas e para a sua casa.</h2>
+            <p className="grande">Projeto exclusivo, produção industrial e atendimento de perto, em Brasília.</p>
+            <Topicos itens={topicos} />
+            <Zap msg="Olá! Conheci a FBK pelo site e quero conversar sobre um projeto.">Conversar com a FBK</Zap>
           </div>
         </section>
 
-        {/* 3. Do traço ao ambiente pronto */}
-        <section className="rascunho claro" data-cena data-passos={3}>
-          <div className="preso">
-            <h2>Antes de ser cozinha, ela foi um traço.</h2>
-            <div className="quadro" role="img" aria-label="Desenho da cozinha que se transforma na cozinha pronta">
-              <Cozinha v="traco" />
-              <Cozinha v="dia" />
-              <i className="corte" />
-            </div>
-            <ol className="legenda">
-              <li><strong>Desenho.</strong> Cada porta, gaveta e nicho é definido no papel, com você.</li>
-              <li><strong>Medida.</strong> O caderno de medidas passa pela sua aprovação.</li>
-              <li><strong>Ambiente.</strong> O que você aprovou é o que chega montado.</li>
-            </ol>
+        {/* 3. Projetos */}
+        <section className="projetos escuro" id="projetos">
+          <div className="projetos-topo"><h2>Eles abriram as portas para a FBK.</h2><p>Restaurante, loja, hospital e casa. Cada um com um uso, todos com o mesmo cuidado.</p></div>
+          <div className="mosaico">
+            {mosaico.map(([f, n]) => <a key={f} href="/projetos/"><Foto f={f} /><span>{n}</span></a>)}
           </div>
+          <div className="acoes"><Zap msg="Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.">Quero um projeto assim</Zap><a className="ligacao" href="/projetos/">Ver todos os projetos</a></div>
         </section>
 
         {/* 4. Ambientes */}
@@ -104,7 +100,7 @@ export default function Home() {
             {ambientes.map((a, i) => (
               <article key={a.nome} className={"amb a" + i}>
                 <Foto f={a.foto} />
-                <div><h3>{a.nome}</h3><p>{a.texto}</p><p className="itens">{a.itens}</p></div>
+                <div><h3>{a.nome}</h3><p>{a.texto}</p><p className="itens">{a.itens}</p><Zap msg={a.msg}>{a.botao}</Zap></div>
               </article>
             ))}
           </div>
@@ -119,53 +115,54 @@ export default function Home() {
             </div>
           </div>
           <div className="fabrica-texto">
-            <p className="grande">{site.fabrica ? <>A FBK trabalha em parceria com a fábrica <strong>{site.fabrica}</strong>. Você tem o atendimento próximo de uma marcenaria, com a estrutura de uma indústria por trás.</> : "Você tem o atendimento próximo de uma marcenaria, com a estrutura de uma indústria por trás."}</p>
+            <p className="grande">{site.fabrica ? <>A FBK trabalha em parceria com a fábrica <strong>{site.fabrica}</strong>. Você tem o atendimento próximo de quem cuida de um projeto por vez, com a estrutura de uma indústria por trás.</> : "Você tem o atendimento próximo de quem cuida de um projeto por vez, com a estrutura de uma indústria por trás."}</p>
             <div className="fabrica-itens">
               <div><h3>Corte feito por máquina</h3><p>As chapas são movimentadas e cortadas por equipamento industrial, seguindo as medidas que você aprovou no caderno.</p></div>
               <div><h3>Ferragem que trabalha todo dia</h3><p>Corrediças, aramados e dobradiças são a parte que você não vê e mais usa. Eles entram na conversa desde o projeto.</p></div>
               <div><h3>Peça protegida até a sua casa</h3><p>Depois de prontas, as peças são separadas e embaladas antes de seguir para a montagem.</p></div>
             </div>
+            <Zap msg="Olá! Vi no site como a FBK produz e quero um orçamento.">Pedir um orçamento</Zap>
           </div>
         </section>
 
-        {/* 6. Processo */}
-        <section className="processo claro" id="processo" data-cena>
+        {/* 6. Processo: cada etapa cumprida encaixa uma peça do ambiente */}
+        <section className="processo claro" id="processo" data-cena data-passos={etapas.length + 1}>
           <div className="preso">
-            <div className="processo-topo"><h2>Você sabe a data de cada etapa antes de começar.</h2><p>Obra sem previsão tira o sono. Por isso, na FBK, todo o processo é feito com datas desde a primeira etapa.</p></div>
-            <ol className="trilho" data-trilho>
-              {etapas.map(([t, d], i) => <li key={t}><b>{i + 1}</b><h3>{t}</h3><p>{d}</p></li>)}
-            </ol>
+            <div className="processo-texto">
+              <h2>Você sabe a data de cada etapa antes de começar.</h2>
+              <ol className="etapas">
+                {etapas.map(([t, d], i) => (
+                  <li key={t} data-i={i}>
+                    <b aria-hidden="true"><span>{i + 1}</span><svg viewBox="0 0 24 24"><path pathLength={1} d="m5 12.5 4.6 4.6L19 7.5" /></svg></b>
+                    <h3><IrParaPasso i={i} n={etapas.length + 1}>{t}</IrParaPasso></h3>
+                    <div className="dobra"><p>{d}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="montagem" role="img" aria-label="Ambiente planejado sendo montado, uma peça a cada etapa cumprida">
+              {pecas.map(([x, y, w, h], i) => <i key={i} data-i={i} className="vaga" style={{ left: x + "%", top: y + "%", width: w + "%", height: h + "%" }} />)}
+              {pecas.map(([x, y, w, h], i) => <img key={i} data-i={i} src="/fotos/jantar.webp" alt="" width={1600} height={1574} loading="lazy" style={{ "--corte": `inset(${y - 0.2}% ${99.8 - x - w}% ${99.8 - y - h}% ${x - 0.2}%)`, "--dx": x < 34 ? "-14%" : x > 60 ? "14%" : "0%", "--dy": y < 30 ? "-14%" : "14%", "--giro": i % 2 ? "4deg" : "-4deg" } as React.CSSProperties} />)}
+              <div className="pronto"><strong>Etapas cumpridas. Ambiente entregue.</strong><Zap msg="Olá! Vi no site como funciona o processo da FBK e quero começar pela análise do meu projeto.">Começar a primeira etapa</Zap></div>
+            </div>
           </div>
         </section>
 
-        {/* 7. Projetos */}
-        <section className="projetos escuro" id="projetos">
-          <div className="projetos-topo"><h2>Eles abriram as portas para a FBK.</h2><p>Restaurante, loja, hospital e casa. Cada um com um uso, todos com o mesmo cuidado.</p></div>
-          <div className="mosaico">
-            {mosaico.map(([f, n]) => <a key={f} href="/projetos/"><Foto f={f} /><span>{n}</span></a>)}
-          </div>
-          <a className="botao" href="/projetos/">Ver todos os projetos</a>
-        </section>
-
-        {/* 8. Dúvidas */}
+        {/* 7. Dúvidas */}
         <section className="duvidas claro" id="duvidas">
-          <h2>O que todo mundo pergunta antes de fechar</h2>
+          <div className="duvidas-topo"><h2>O que todo mundo pergunta antes de fechar</h2><Zap msg="Olá! Vi o site da FBK e tenho uma dúvida.">Tirar minha dúvida</Zap></div>
           <div>{duvidas.map(([q, r]) => <details key={q} name="duvidas"><summary>{q}</summary><p>{r}</p></details>)}</div>
         </section>
 
-        {/* 9. Contato */}
-        <section className="contato escuro" id="contato">
-          <Foto f="jantar" className="contato-foto" />
-          <div className="contato-texto">
-            <h2>Seu próximo ambiente começa com uma conversa.</h2>
-            <p>Conte o que você quer mudar. Pode ser uma planta, uma foto ou só uma ideia.</p>
-            <Formulario />
-            <p className="contato-dados"><a href={zap} target="_blank" rel="noopener">{site.telefone}</a><a href={linkMapa} target="_blank" rel="noopener">{site.endereco}, {site.cidade}/{site.uf}</a></p>
-          </div>
+        {/* 8. Convite final */}
+        <section className="fecho escuro" id="contato" data-surge>
+          <h2>Seu próximo ambiente começa com uma conversa.</h2>
+          <p className="grande">Mande uma planta, uma foto ou só uma ideia.</p>
+          <Zap className="grande-botao pulsa">Conversar no WhatsApp</Zap>
         </section>
       </main>
       <Rodape />
-      <a className="zap-fixo botao" href={zap} target="_blank" rel="noopener">WhatsApp</a>
+      <Convite />
       <Rolagem />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: duvidas.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }) }} />
     </>
