@@ -410,3 +410,4 @@ html:not([data-rolou]) body:has(.abertura) .topo[data-aberto=false] .topo-logo{o
   .com-video .galeria img{height:auto;aspect-ratio:auto}
 }
 @media (min-width:861px){.com-video .galeria{position:relative}.com-video .galeria button{position:absolute;inset:0}}
+.mosaico a:nth-child(5) img{object-position:50% 86%}

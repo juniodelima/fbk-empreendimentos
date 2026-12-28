@@ -32,7 +32,7 @@ const topicos: [string, string][] = [
 ];
 /** Recortes da foto que se encaixam, um por etapa: esquerda, topo, largura e altura em %. */
 const pecas = [[0, 0, 34, 38], [34, 0, 32, 30], [66, 0, 34, 42], [0, 38, 34, 30], [34, 30, 32, 38], [66, 42, 34, 26], [0, 68, 50, 32], [50, 68, 50, 32]];
-const mosaico: [NomeFoto, string][] = [["ferri-estante", "Ferri"], ["divino-loja", "Divino Fogão"], ["total-quarto", "Hospital Total Health"], ["casa-aparador", "Residencial"], ["ferri-fachada", "Ferri"]];
+const mosaico: [NomeFoto, string][] = [["ferri-estante", "Ferri"], ["divino-loja", "Divino Fogão"], ["total-quarto", "Hospital Total Health"], ["casa-aparador", "Residencial"], ["ferri-balcao", "Ferri"]];
 
 export default function Home() {
   return (
