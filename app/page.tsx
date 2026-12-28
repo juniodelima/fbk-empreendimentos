@@ -1,59 +1,155 @@
-import { Logo } from "@/components/Logo";
-import { Palco } from "@/components/Palco";
-import { linkWhatsApp, site } from "@/site.config";
+import { Formulario } from "@/components/Formulario";
+import { IrParaPasso, Rolagem } from "@/components/Rolagem";
+import { Rodape } from "@/components/Rodape";
+import { Topo } from "@/components/Topo";
+import { ambientes, duvidas, etapas, fotos, type NomeFoto } from "@/conteudo";
+import { linkMapa, linkWhatsApp, site } from "@/site.config";
 
-/* Títulos alternativos para teste:
-   B: Quem fez a marcenaria do Divino Fogão pode fazer a da sua casa.
-   C: Sua casa merece o padrão de uma grande obra. */
+const Foto = ({ f, className }: { f: NomeFoto; className?: string }) => (
+  <img className={className} src={`/fotos/${f}.webp`} alt={fotos[f].alt} width={fotos[f].w} height={fotos[f].h} loading="lazy" />
+);
+const Cozinha = ({ v, alt = "", cedo }: { v: "dia" | "noite" | "traco"; alt?: string; cedo?: boolean }) => (
+  <picture className={"camada " + v}>
+    <source media="(max-aspect-ratio: 1/1)" srcSet={`/fotos/cozinha-${v}-celular.webp`} />
+    <img src={`/fotos/cozinha-${v}.webp`} alt={alt} width={2400} height={1598} {...(cedo ? { fetchPriority: v === "noite" ? "high" : "low" } : { loading: "lazy" })} />
+  </picture>
+);
 
-const obras = [
-  { nome: "Ferri", img: "ferri", alt: "Estante de madeira sob medida com nichos iluminados na loja Ferri", w: 1100, h: 820, texto: "Estantes iluminadas, vitrine integrada e o nome da marca vazado no balcão." },
-  { nome: "Divino Fogão", img: "divino-fogao", alt: "Buffet de madeira ripada com parede verde no restaurante Divino Fogão", w: 800, h: 960, texto: "Balcões ripados, buffet e madeira do piso ao teto. Uma cozinha de fazenda dentro do shopping." },
-  { nome: "Hospital Total Health", img: "total-health", alt: "Painel de madeira com iluminação embutida na recepção do Hospital Total Health", w: 900, h: 1110, texto: "Painéis, divisórias e mobiliário para receber bem quem chega precisando de cuidado." },
-];
+const mosaico: [NomeFoto, string][] = [["ferri-estante", "Ferri"], ["divino-loja", "Divino Fogão"], ["total-quarto", "Hospital Total Health"], ["casa-aparador", "Residencial"], ["ferri-fachada", "Ferri"]];
 
 export default function Home() {
   const zap = linkWhatsApp();
   return (
     <>
       <a className="pular" href="#conteudo">Ir para o conteúdo</a>
-      <header className="topo">
-        <a href="#conteudo" aria-label="FBK, início"><Logo className="logo" /></a>
-        <a className="topo-zap" href={zap} target="_blank" rel="noopener">WhatsApp</a>
-      </header>
+      <Topo />
       <main id="conteudo">
-        <section className="abertura">
-          <Palco />
-          <div className="abertura-texto">
-            <h1>A marcenaria dos grandes projetos, agora na sua casa.</h1>
-            <p>Divino Fogão, Ferri e Hospital Total Health já confiaram na FBK. O mesmo profissionalismo entra na sua cozinha, no seu closet e na sua sala, com móveis planejados sob medida em Brasília.</p>
-            <div className="acoes">
-              <a className="botao" href={zap} target="_blank" rel="noopener">Quero meu projeto</a>
-              <a className="ligacao" href="#obras">Ver obras entregues</a>
+        {/* 1. A cozinha acende */}
+        <section className="abertura" data-cena>
+          <div className="preso">
+            <Cozinha v="noite" cedo alt="Cozinha planejada da FBK em grafite e madeira, com luz embutida" />
+            <Cozinha v="dia" cedo />
+            <div className="abertura-texto">
+              <h1>A marcenaria dos grandes projetos, agora na sua casa.</h1>
+              <p>Móveis planejados de alto padrão em Brasília, feitos com o mesmo profissionalismo que a FBK levou ao Divino Fogão, à Ferri e ao Hospital Total Health.</p>
+              <div className="acoes">
+                <a className="botao" href={zap} target="_blank" rel="noopener">Quero meu projeto</a>
+                <a className="ligacao" href="#empresa">Conhecer a FBK</a>
+              </div>
             </div>
-            <small>Você conversa direto com a FBK pelo WhatsApp.</small>
           </div>
         </section>
-        <section className="obras" id="obras">
-          <div className="obras-intro">
-            <h2>Eles abriram as portas para a FBK.</h2>
-            <p>Restaurante, loja e hospital têm algo em comum: o móvel é usado o dia inteiro, por muita gente. Não há espaço para improviso.</p>
+
+        {/* 2. Quem é a FBK */}
+        <section className="empresa claro" id="empresa">
+          <div className="empresa-fotos">
+            <div><Foto f="casa-aparador" /></div>
+            <div data-flutua><Foto f="casa-bar" /></div>
           </div>
-          <div className="nichos">
-            {obras.map((o) => (
-              <figure key={o.img} className={"obra " + o.img}>
-                <div className="nicho"><img src={`/obras/${o.img}.webp`} alt={o.alt} width={o.w} height={o.h} loading="lazy" /></div>
-                <figcaption><h3>{o.nome}</h3><p>{o.texto}</p></figcaption>
-              </figure>
+          <div className="empresa-texto">
+            <h2>Uma marcenaria que trata cada casa como única.</h2>
+            <p className="grande">A FBK Empreendimentos cria móveis planejados de alto padrão para casas e empresas em Brasília.</p>
+            <p>Nosso propósito é simples de explicar: atendimento personalizado, intimista, um cliente de cada vez. Você não escolhe um módulo de catálogo e tenta encaixar na parede. A gente parte do seu espaço, da sua rotina e do seu gosto, e o móvel nasce daí.</p>
+            <p>Foi assim em restaurante, loja e hospital, lugares onde o móvel é usado o dia inteiro e não há espaço para improviso. É esse cuidado que levamos para a sua cozinha, a sua sala e o seu quarto.</p>
+            <dl>
+              <div><dt>O que fazemos</dt><dd>Projeto, medição, fabricação, montagem e pós-venda de móveis sob medida.</dd></div>
+              <div><dt>Para quem</dt><dd>Quem está construindo, reformando ou mobiliando, e empresas que recebem público.</dd></div>
+              <div><dt>Quem atende você</dt><dd>{site.responsavel}, do primeiro desenho ao check-list de entrega.</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        {/* 3. Do traço ao ambiente pronto */}
+        <section className="rascunho claro" data-cena data-passos={3}>
+          <div className="preso">
+            <h2>Antes de ser cozinha, ela foi um traço.</h2>
+            <div className="quadro" role="img" aria-label="Desenho da cozinha que se transforma na cozinha pronta">
+              <Cozinha v="traco" />
+              <Cozinha v="dia" />
+              <i className="corte" />
+            </div>
+            <ol className="legenda">
+              <li><strong>Desenho.</strong> Cada porta, gaveta e nicho é definido no papel, com você.</li>
+              <li><strong>Medida.</strong> O caderno de medidas passa pela sua aprovação.</li>
+              <li><strong>Ambiente.</strong> O que você aprovou é o que chega montado.</li>
+            </ol>
+          </div>
+        </section>
+
+        {/* 4. Ambientes */}
+        <section className="ambientes escuro" id="ambientes" data-cena data-passos={ambientes.length}>
+          <div className="preso">
+            <div className="amb-menu">
+              <h2>O que a FBK faz</h2>
+              <div className="amb-botoes">{ambientes.map((a, i) => <IrParaPasso key={a.nome} i={i} n={ambientes.length}>{a.nome}</IrParaPasso>)}</div>
+            </div>
+            {ambientes.map((a, i) => (
+              <article key={a.nome} className={"amb a" + i}>
+                <Foto f={a.foto} />
+                <div><h3>{a.nome}</h3><p>{a.texto}</p><p className="itens">{a.itens}</p></div>
+              </article>
             ))}
           </div>
         </section>
+
+        {/* 5. Fábrica */}
+        <section className="fabrica escuro" id="fabrica">
+          <div className="fabrica-cena" data-cena>
+            <div className="preso">
+              <video data-auto src="/video/fabrica.mp4" data-poster="/video/fabrica.jpg" muted loop playsInline preload="none" aria-label="Produção de móveis: chapas, máquina de corte, esteira e ferragens" />
+              <h2>Do seu projeto para a linha de produção.</h2>
+            </div>
+          </div>
+          <div className="fabrica-texto">
+            <p className="grande">{site.fabrica ? <>A FBK trabalha em parceria com a fábrica <strong>{site.fabrica}</strong>. Você tem o atendimento próximo de uma marcenaria, com a estrutura de uma indústria por trás.</> : "Você tem o atendimento próximo de uma marcenaria, com a estrutura de uma indústria por trás."}</p>
+            <div className="fabrica-itens">
+              <div><h3>Corte feito por máquina</h3><p>As chapas são movimentadas e cortadas por equipamento industrial, seguindo as medidas que você aprovou no caderno.</p></div>
+              <div><h3>Ferragem que trabalha todo dia</h3><p>Corrediças, aramados e dobradiças são a parte que você não vê e mais usa. Eles entram na conversa desde o projeto.</p></div>
+              <div><h3>Peça protegida até a sua casa</h3><p>Depois de prontas, as peças são separadas e embaladas antes de seguir para a montagem.</p></div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Processo */}
+        <section className="processo claro" id="processo" data-cena>
+          <div className="preso">
+            <div className="processo-topo"><h2>Você sabe a data de cada etapa antes de começar.</h2><p>Obra sem previsão tira o sono. Por isso, na FBK, todo o processo é feito com datas desde a primeira etapa.</p></div>
+            <ol className="trilho" data-trilho>
+              {etapas.map(([t, d], i) => <li key={t}><b>{i + 1}</b><h3>{t}</h3><p>{d}</p></li>)}
+            </ol>
+          </div>
+        </section>
+
+        {/* 7. Projetos */}
+        <section className="projetos escuro" id="projetos">
+          <div className="projetos-topo"><h2>Eles abriram as portas para a FBK.</h2><p>Restaurante, loja, hospital e casa. Cada um com um uso, todos com o mesmo cuidado.</p></div>
+          <div className="mosaico">
+            {mosaico.map(([f, n]) => <a key={f} href="/projetos/"><Foto f={f} /><span>{n}</span></a>)}
+          </div>
+          <a className="botao" href="/projetos/">Ver todos os projetos</a>
+        </section>
+
+        {/* 8. Dúvidas */}
+        <section className="duvidas claro" id="duvidas">
+          <h2>O que todo mundo pergunta antes de fechar</h2>
+          <div>{duvidas.map(([q, r]) => <details key={q} name="duvidas"><summary>{q}</summary><p>{r}</p></details>)}</div>
+        </section>
+
+        {/* 9. Contato */}
+        <section className="contato escuro" id="contato">
+          <Foto f="jantar" className="contato-foto" />
+          <div className="contato-texto">
+            <h2>Seu próximo ambiente começa com uma conversa.</h2>
+            <p>Conte o que você quer mudar. Pode ser uma planta, uma foto ou só uma ideia.</p>
+            <Formulario />
+            <p className="contato-dados"><a href={zap} target="_blank" rel="noopener">{site.telefone}</a><a href={linkMapa} target="_blank" rel="noopener">{site.endereco}, {site.cidade}/{site.uf}</a></p>
+          </div>
+        </section>
       </main>
-      <footer>
-        <Logo className="logo" />
-        <address>{site.endereco}, {site.cidade}/{site.uf}</address>
-        <p><a href={zap} target="_blank" rel="noopener">{site.telefone}</a><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></p>
-      </footer>
+      <Rodape />
+      <a className="zap-fixo botao" href={zap} target="_blank" rel="noopener">WhatsApp</a>
+      <Rolagem />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: duvidas.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }) }} />
     </>
   );
 }

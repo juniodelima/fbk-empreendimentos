@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   ...(site.dominio && { metadataBase: new URL(site.dominio), alternates: { canonical: "/" } }),
   openGraph: { title: titulo, description: descricao, locale: "pt_BR", type: "website", siteName: "FBK" },
 };
-export const viewport: Viewport = { themeColor: "#1f1f20" };
+export const viewport: Viewport = { themeColor: "#15100c" };
 
 const negocio = {
   "@context": "https://schema.org",
@@ -31,11 +31,11 @@ const negocio = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossOrigin="" />
         <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <noscript><style>{`.quadro-inicio{display:none}.quadro-final{display:block!important}`}</style></noscript>
+        <script dangerouslySetInnerHTML={{ __html: 'matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("anima")' }} />
       </head>
       <body>
         {children}
