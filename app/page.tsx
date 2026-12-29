@@ -1,13 +1,12 @@
 import { Convite } from "@/components/Convite";
 import { Logo } from "@/components/Logo";
 import { IrParaPasso, Rolagem } from "@/components/Rolagem";
-import { Mapa } from "@/components/Mapa";
 import { Rodape } from "@/components/Rodape";
 import { Topicos } from "@/components/Topicos";
 import { Topo } from "@/components/Topo";
 import { Zap } from "@/components/Zap";
 import { ambientes, duvidas, etapas, fotos, type NomeFoto } from "@/conteudo";
-import { linkRota, linkWaze, linkWhatsApp, site } from "@/site.config";
+import { linkMapa, linkRota, linkWaze, linkWhatsApp, site } from "@/site.config";
 
 const Foto = ({ f, className }: { f: NomeFoto; className?: string }) => (
   <img className={className} src={`/fotos/${f}.webp`} alt={fotos[f].alt} width={fotos[f].w} height={fotos[f].h} loading="lazy" />
@@ -163,12 +162,22 @@ export default function Home() {
             <p className="grande"><strong>{site.edificio}, Sala 103</strong><br />SIA Trecho 2, Lotes 1545 a 1595<br />{site.cidade}, {site.uf}</p>
             <p>Procure o prédio espelhado de faixa azul, com o letreiro da Pinheiro na frente.</p>
             <div className="acoes">
-              <a className="botao rota" href={linkRota} target="_blank" rel="noopener">Traçar rota no Google Maps</a>
+              <a className="botao rota" href={linkRota} target="_blank" rel="noopener">Traçar rota</a>
               <a className="ligacao" href={linkWaze} target="_blank" rel="noopener">Abrir no Waze</a>
               <a className="ligacao" href={linkWhatsApp("Olá! Quero combinar uma visita ao escritório da FBK.")} target="_blank" rel="noopener">Combinar visita</a>
             </div>
           </div>
-          <Mapa />
+          <div className="mapa">
+            <a href={linkMapa} target="_blank" rel="noopener">
+              <picture>
+                <source media="(max-width: 860px)" srcSet="/fotos/mapa-celular.webp" width={920} height={1120} />
+                <img src="/fotos/mapa.webp" alt="" width={1800} height={1650} loading="lazy" />
+              </picture>
+              <span className="mapa-pino" aria-hidden="true"><i /><svg viewBox="0 0 24 30"><path d="M12 0a12 12 0 0 0-12 12c0 8.500 12 18 12 18s12-9.500 12-18A12 12 0 0 0 12 0z" /><circle cx="12" cy="12" r="4.500" /></svg></span>
+              <span className="mapa-cartao"><span><strong>FBK Empreendimentos</strong>{site.edificio}, Sala 103</span><span className="botao">Abrir no Google Maps</span></span>
+            </a>
+            <a className="mapa-credito" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+          </div>
         </section>
 
         {/* 9. Convite final */}
