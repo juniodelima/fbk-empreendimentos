@@ -1,12 +1,13 @@
 import { Convite } from "@/components/Convite";
 import { Logo } from "@/components/Logo";
 import { IrParaPasso, Rolagem } from "@/components/Rolagem";
+import { Mapa } from "@/components/Mapa";
 import { Rodape } from "@/components/Rodape";
 import { Topicos } from "@/components/Topicos";
 import { Topo } from "@/components/Topo";
 import { Zap } from "@/components/Zap";
 import { ambientes, duvidas, etapas, fotos, type NomeFoto } from "@/conteudo";
-import { site } from "@/site.config";
+import { linkRota, linkWaze, linkWhatsApp, site } from "@/site.config";
 
 const Foto = ({ f, className }: { f: NomeFoto; className?: string }) => (
   <img className={className} src={`/fotos/${f}.webp`} alt={fotos[f].alt} width={fotos[f].w} height={fotos[f].h} loading="lazy" />
@@ -154,7 +155,23 @@ export default function Home() {
           <div>{duvidas.map(([q, r]) => <details key={q} name="duvidas"><summary>{q}</summary><p>{r}</p></details>)}</div>
         </section>
 
-        {/* 8. Convite final */}
+        {/* 8. Endereço */}
+        <section className="endereco escuro" id="endereco">
+          <div className="endereco-texto" data-surge>
+            <h2>Venha conversar com a gente.</h2>
+            <img src="/fotos/edificio-pinheiro.webp" alt="Fachada espelhada do Edifício Pinheiro, com faixa azul e letreiro Pinheiro" width={678} height={450} loading="lazy" />
+            <p className="grande"><strong>{site.edificio}, Sala 103</strong><br />SIA Trecho 2, Lotes 1545 a 1595<br />{site.cidade}, {site.uf}</p>
+            <p>Procure o prédio espelhado de faixa azul, com o letreiro da Pinheiro na frente.</p>
+            <div className="acoes">
+              <a className="botao rota" href={linkRota} target="_blank" rel="noopener">Traçar rota no Google Maps</a>
+              <a className="ligacao" href={linkWaze} target="_blank" rel="noopener">Abrir no Waze</a>
+              <a className="ligacao" href={linkWhatsApp("Olá! Quero combinar uma visita ao escritório da FBK.")} target="_blank" rel="noopener">Combinar visita</a>
+            </div>
+          </div>
+          <Mapa />
+        </section>
+
+        {/* 9. Convite final */}
         <section className="fecho escuro" id="contato" data-surge>
           <h2>Seu próximo ambiente começa com uma conversa.</h2>
           <p className="grande">Mande uma planta, uma foto ou só uma ideia.</p>

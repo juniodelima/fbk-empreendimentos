@@ -51,5 +51,5 @@ export const duvidas = [
   ["Posso conferir as medidas antes da fabricação?", "Sim. Você recebe o caderno de medidas e a fabricação só começa depois da sua aprovação."],
   ["Como fico sabendo do prazo?", "Todo o processo da FBK é feito com datas desde a primeira etapa. O prazo do seu projeto é combinado no fechamento do pedido."],
   ["O que acontece no dia da entrega?", "Depois da montagem, a FBK faz com você um check-list final do mobiliário contratado."],
-  ["Onde fica a FBK?", "No SIA Trecho 2, Lotes 1545 a 1595, Sala 103, em Brasília. Combine a visita pelo WhatsApp."],
+  ["Onde fica a FBK?", "No Edifício Pinheiro, SIA Trecho 2, Lotes 1545 a 1595, Sala 103, em Brasília. Combine a visita pelo WhatsApp."],
 ];

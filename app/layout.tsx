@@ -21,7 +21,7 @@ const negocio = {
   description: descricao,
   telephone: "+" + site.whatsapp,
   address: {
-    "@type": "PostalAddress", streetAddress: site.endereco, addressLocality: site.cidade, addressRegion: site.uf, addressCountry: "BR",
+    "@type": "PostalAddress", streetAddress: `${site.edificio}, ${site.endereco}`, addressLocality: site.cidade, addressRegion: site.uf, addressCountry: "BR",
     ...(site.cep && { postalCode: site.cep }),
   },
   geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },

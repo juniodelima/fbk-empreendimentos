@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Logo } from "./Logo";
 import { Zap } from "./Zap";
 
-const itens = [["A empresa", "/#empresa"], ["Projetos", "/projetos/"], ["Ambientes", "/#ambientes"], ["Fábrica", "/#fabrica"], ["Como funciona", "/#processo"], ["Dúvidas", "/#duvidas"]];
+const itens = [["A empresa", "/#empresa"], ["Projetos", "/projetos/"], ["Ambientes", "/#ambientes"], ["Fábrica", "/#fabrica"], ["Como funciona", "/#processo"], ["Dúvidas", "/#duvidas"], ["Endereço", "/#endereco"]];
 
 export function Topo() {
   const [aberto, setAberto] = useState(false);
