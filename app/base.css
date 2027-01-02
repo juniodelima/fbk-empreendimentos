@@ -65,7 +65,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .anima [data-cena]{position:relative}
 .anima [data-cena]>.preso{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
 
-@media (max-width:1240px){
+@media (max-width:1320px){
   .menu{display:block}
   .topo{gap:16px}
   .topo nav{display:none;position:absolute;inset:100% 0 auto;background:#15100cf2;padding:12px var(--m) 32px;flex-direction:column;gap:0;height:calc(100dvh - 76px);overflow:auto}
@@ -181,7 +181,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
 .botao:active,.atalhos a:active,.galeria button:active,.mosaico a:active,.flutuante-botao:active,.barra a:active,.filtros a:active,.passo-botao:active{scale:.96}
 .botao,.atalhos a,.galeria button,.mosaico a,.barra a,.filtros a{transition-property:background,color,transform,scale;transition-duration:.25s}
 .barra,.menu-zap{display:none}
-@media (max-width:1240px){
+@media (max-width:1320px){
   html:has(.topo[data-aberto=true]) .topo{bottom:0;align-items:flex-start}
   .topo nav{inset:72px 0 0;height:auto;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
   .topo nav a:not(.botao){border-bottom:1px solid #f6f0e71f}

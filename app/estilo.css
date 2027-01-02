@@ -25,7 +25,21 @@ section{padding:clamp(72px,8.5vw,140px) var(--m)}
 .zap:hover .zap-icone{transform:scale(1.08) rotate(-8deg)}
 .grande-botao .zap-icone{width:52px;height:52px;padding:13px}
 .zap.pequeno{min-height:46px;padding:0 20px 0 5px;gap:10px}.zap.pequeno .zap-icone{width:36px;height:36px;padding:8px}
-.pulsa::before,.pulsa::after{border-color:var(--chama)}
+.pulsa::before,.pulsa::after{border-color:#25d366}
+/* pedido de orçamento: verde, para chamar atenção */
+.zap.grande-botao,.zap.pequeno,.topo nav .menu-zap{background:#25d366;color:#06240f}
+.zap.grande-botao:hover,.zap.pequeno:hover,.topo nav .menu-zap:hover{background:#4be384}
+:is(.grande-botao,.pequeno,.menu-zap) .zap-icone{background:#fff;color:#128c4a}
+.grande-botao{box-shadow:0 14px 34px -12px #0b5c2b99}
+
+/* voltar à página inicial */
+.voltar{display:inline-flex;align-items:center;gap:10px;justify-self:start;width:max-content;min-height:46px;padding:0 20px 0 15px;border:1px solid currentColor;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;transition:background .25s,color .25s}
+.voltar:hover{background:var(--cafe);color:var(--creme)}
+.voltar svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.voltar:hover svg{transform:translateX(-4px)}
+.pagina-topo .voltar{margin-bottom:28px}
+.perdida{min-height:70svh}.perdida .voltar{margin:28px 0}
+html:not(:has(.pagina)) .so-interna{display:none}
 
 /* topo */
 .topo{color:var(--creme)}
@@ -33,7 +47,7 @@ section{padding:clamp(72px,8.5vw,140px) var(--m)}
 html:has(.pagina) .topo{color:var(--cacau)}
 html:has(.pagina) .topo{background:var(--bege)}
 [data-rolou] .topo{box-shadow:0 1px 0 #2a211b1f}
-@media (max-width:1240px){.menu{border-color:currentColor}.topo nav a:not(.botao){border-color:#2a211b22}}
+@media (max-width:1320px){.menu{border-color:currentColor}.topo nav a:not(.botao){border-color:#2a211b22}}
 
 /* o bloco claro da marca escurece um tom para aparecer no fundo claro */
 [data-rolou] .topo .logo>path:first-child,.topo[data-aberto=true] .logo>path:first-child,html:has(.pagina) .topo .logo>path:first-child{fill:#b9a184}
@@ -43,17 +57,18 @@ html:has(.pagina) .topo{background:var(--bege)}
 .capa{position:relative;padding:0;color:var(--creme);background:#120e0b}
 .capa-tela{position:relative;height:100svh;min-height:540px;overflow:hidden}
 .capa picture{position:absolute;inset:0}
-.capa picture img{position:absolute;inset:26% 0 auto;width:100%;height:100%;object-fit:cover;object-position:60% 100%;transform-origin:70% 60%}
+.capa picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%;transform-origin:70% 60%}
 .anima .capa picture img{animation:chegar 9s cubic-bezier(.1,.6,.2,1) both}
 @keyframes chegar{from{transform:scale(1.1)}}
-.capa-tela::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#120e0b 27%,#120e0bd1 46%,#120e0b33 74%),linear-gradient(0deg,#120e0bcc,#120e0b00 24%)}
-.capa em{color:#dccdb9}
+/* sombra leve: só o bastante para o texto ser lido sobre a foto clara */
+.capa-tela::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1c161299,#1c161200 20%),radial-gradient(ellipse 62% 56% at 50% 40%,#1c161291,#1c161266 55%,#1c161200),#1c161247}
+.capa em{color:#eee0cc}
+.capa-texto :is(h1,p){text-shadow:0 1px 18px #1c1612b3,0 0 3px #1c161266}
 .capa-logo{position:absolute;z-index:1;top:var(--ly);left:50%;width:var(--lw);margin-left:calc(var(--lw)/-2)}
 .capa-logo .logo{width:100%;height:auto}
 .capa-texto{position:relative;z-index:1;text-align:center;padding:calc(var(--ly) + var(--lw)*.248 + clamp(20px,4.4vh,48px)) var(--m) 0;display:grid;justify-items:center}
 .capa h1{font-size:clamp(2.2rem,min(4.5vw,7.6vh),5.2rem);line-height:1.06}
 .capa-texto p{font-size:clamp(1.05rem,1.4vw,1.35rem);font-weight:300;margin:clamp(12px,2.2vh,22px) 0 clamp(20px,3.6vh,36px)}
-.capa .zap{background:#3b3029;box-shadow:inset 0 0 0 1px #f4eee52e}
 .anima .capa{height:150svh}
 .anima .capa-tela{position:sticky;top:0}
 .anima .capa-texto{transform:translateY(calc(var(--t)*-7vh))}
@@ -111,6 +126,62 @@ html:not(.anima) .pausa{display:none}
 .noite .zap{background:#3b3029;box-shadow:inset 0 0 0 1px #f4eee52e}
 .papel{background:var(--bege)}
 .papel img{flex:1;min-height:0;width:calc(100% - 48px);margin:4px 24px 20px;object-fit:cover;border-radius:18px}
+
+/* planta da casa: as paredes são os vãos da grade, e as portas são os ::after */
+.planta{--parede:var(--bege);--letra:var(--cacau);--v:4px;display:grid;gap:var(--v);padding:var(--v);background:var(--letra);grid-template:"b0 b0 b1 b1 b6 b6" 1.2fr "b4 b2 b1 b1 b6 b6" 1fr "b3 b3 b3 b3 b5 b5" .85fr/1.7fr .7fr 1fr 1fr 1fr 1fr}
+.planta a{position:relative;display:grid;place-items:center;text-align:center;padding:2px;min-width:0;min-height:0;background:var(--parede);color:var(--letra);font-size:13px;font-weight:500;line-height:1.15;text-decoration:none}
+.planta .b0{grid-area:b0}.planta .b1{grid-area:b1}.planta .b2{grid-area:b2}.planta .b3{grid-area:b3}.planta .b4{grid-area:b4}.planta .b5{grid-area:b5}.planta .b6{grid-area:b6}
+.planta a::after,.planta .b1::before{content:"";position:absolute;z-index:2;background:var(--parede)}
+.planta .b0::after,.planta .b2::after{right:calc(var(--v)*-1);top:30%;width:var(--v);height:20%}
+.planta .b1::after{right:calc(var(--v)*-1);top:22%;width:var(--v);height:12%}
+.planta .b3::after{left:62%;bottom:calc(var(--v)*-1);width:12%;height:var(--v)}
+.planta .b4::after{left:30%;top:calc(var(--v)*-1);width:20%;height:var(--v)}
+.planta .b5::after{left:42%;top:calc(var(--v)*-1);width:20%;height:var(--v)}
+.planta .b1::before{left:30%;bottom:calc(var(--v)*-1);width:24%;height:var(--v)}
+
+/* chamada na página inicial: o piso de cada cômodo é uma foto */
+.passeio{background:var(--bege)}
+.planta.com-fotos{--v:9px;--parede:var(--bege);--letra:var(--cafe);max-width:1180px;height:clamp(480px,50vw,680px);margin:0 auto clamp(32px,4vw,52px);box-shadow:0 30px 60px -30px #2a211b80}
+.com-fotos a{color:var(--creme);font:430 clamp(1.15rem,2.1vw,2rem)/1.1 Bodoni,serif}
+.com-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);transition:filter .5s}
+.com-fotos a:hover img{filter:brightness(.9)}
+.com-fotos a::after,.com-fotos .b1::before{display:none}
+.com-fotos span{position:relative;z-index:1;text-shadow:0 1px 14px #000c,0 0 3px #0008}
+
+/* página de ideias: a cor da página e do menu acompanha o cômodo */
+html:has(.ideias){--parede:var(--bege);--letra:var(--cacau);--logo:#b9a184}
+html[data-comodo=cozinha]{--parede:#37312d;--letra:#f4eee5;--logo:#e8d9cb}
+html[data-comodo=sala]{--parede:#43291b;--letra:#f4eee5;--logo:#e8d9cb}
+html[data-comodo=bar]{--parede:#cabdb1;--letra:#2d231c;--logo:#93795a}
+html[data-comodo=area-gourmet]{--parede:#44402e;--letra:#f4eee5;--logo:#e8d9cb}
+html[data-comodo=lavanderia]{--parede:#d9c8b1;--letra:#2d231c;--logo:#a0845f}
+html[data-comodo=closet]{--parede:#aab3b1;--letra:#22211f;--logo:#f4eee5}
+html[data-comodo=quarto]{--parede:#b89f8a;--letra:#261b14;--logo:#f4eee5}
+.pagina.ideias{--hp:clamp(140px,24vh,220px);background:var(--parede);color:var(--letra)}
+html:has(.ideias) .topo[data-aberto=false]{background:var(--parede);color:var(--letra);box-shadow:none}
+html:has(.ideias) .topo[data-aberto=false] .logo>path:first-child{fill:var(--logo)}
+.ideias,html:has(.ideias) .topo,.ideias .planta,.ideias .planta a,.ideias .planta a::before,.ideias .planta a::after,.ideias .comodo .zap{transition:background-color .8s,color .8s,transform .35s}
+.ideias .planta{--parede:inherit;--letra:inherit;position:sticky;z-index:3;top:calc(100svh - var(--hp) - 40px);width:min(34vw,460px);height:var(--hp);margin:0 0 20px var(--m)}
+.casa{display:grid;grid-template-columns:minmax(0,1fr)}.casa>*{grid-area:1/1}.ideias .planta{align-self:start}
+.ideias .planta a:hover{text-decoration:underline;text-underline-offset:4px}
+.ideias .planta [data-atual]{background:var(--letra);color:var(--parede);font-weight:600}
+.comodo{display:grid;grid-template-columns:minmax(0,calc(min(34vw,460px) + var(--m))) minmax(0,1fr);gap:clamp(28px,5vw,90px);min-height:100svh;padding:0 20px 14px 0;scroll-margin-top:0}
+.comodo-texto{align-self:start;position:sticky;top:clamp(92px,13vh,130px);margin:24px 0 calc(var(--hp) + 72px);padding-left:var(--m);display:grid;gap:18px;justify-items:start}
+.comodo h2,.ideias h1{font-size:clamp(2.6rem,min(5.2vw,9vh),5.4rem);line-height:1.02}
+.ideias h1{font-size:clamp(2.6rem,min(4.6vw,8vh),4.8rem)}
+.comodo .zap{background:var(--letra);color:var(--parede)}
+.anima section.comodo .comodo-texto{transition:opacity .45s,visibility .45s;opacity:0;visibility:hidden}
+html[data-comodo=cozinha] #cozinha .comodo-texto,html[data-comodo=sala] #sala .comodo-texto,html[data-comodo=bar] #bar .comodo-texto,html[data-comodo=area-gourmet] #area-gourmet .comodo-texto,html[data-comodo=lavanderia] #lavanderia .comodo-texto,html[data-comodo=closet] #closet .comodo-texto,html[data-comodo=quarto] #quarto .comodo-texto{opacity:1;visibility:visible}
+.entrada{padding-top:88px}
+.entrada-foto img{width:100%;height:calc(100svh - 102px);object-fit:cover;border-radius:18px}
+.entrada .comodo-texto{margin-top:12px}
+.ideias .galeria{columns:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.ideias .galeria button{margin:0}
+.ideias .galeria img{height:100%;aspect-ratio:4/5;object-fit:cover}
+.ideias .galeria button:is(:first-child,:last-child:nth-child(even)){grid-column:1/-1}
+.ideias .galeria button:is(:first-child,:last-child:nth-child(even)) img{aspect-ratio:5/4}
+.ideias .pagina-fim em{color:inherit}
+.ideias .pagina-fim{padding-top:clamp(72px,9vw,140px)}
 
 /* detalhes */
 .detalhes{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;background:var(--cafe);color:var(--creme);min-height:min(88svh,820px)}
@@ -184,7 +255,7 @@ html:not(.anima) .pausa{display:none}
 .flutuante-botao .zap-icone,.barra-zap .zap-icone{background:none;color:inherit;width:28px;height:28px;padding:0}
 
 /* página de projetos */
-.pagina{background:var(--bege)!important;color:var(--cacau)!important}
+.pagina:not(.ideias){background:var(--bege)!important;color:var(--cacau)!important}
 .pagina section{padding-top:0}
 .galeria button{border-radius:18px}
 
@@ -199,11 +270,26 @@ html:not(.anima) .pausa{display:none}
   .topo-logo{width:129px;height:44px}
   .anima body:has(.capa) .topo .topo-logo .logo{--lt:calc(18px + env(safe-area-inset-top))}
   .capa-tela{min-height:0}
-  .capa picture img{object-position:50% 100%;inset:30% 0 auto}
+  .capa picture img{object-position:56% 50%}
   .capa h1{font-size:clamp(1.9rem,min(10vw,5.6vh),4.2rem);max-width:10.5em}
-  .capa-texto p{max-width:20em}
+  .capa-texto p{max-width:20em;font-weight:500}
+  .capa-tela::after{background:linear-gradient(180deg,#1c161299,#1c161200 20%),radial-gradient(ellipse 110% 50% at 50% 36%,#1c1612a6,#1c161280 60%,#1c161200),#1c161240}
   .anima .capa{height:138svh}
   .seta{display:none}
+  .planta.com-fotos{--v:6px;height:min(112vw,560px);grid-template-columns:2.1fr .9fr 1fr 1fr 1fr 1fr}
+  .com-fotos a{font-size:clamp(1rem,4.4vw,1.7rem)}
+  .ideias .casa{display:flex;flex-direction:column}.comodos{display:contents}
+  .ideias .planta{align-self:stretch}
+  .ideias .planta{--hp:150px;order:1;top:calc(68px + env(safe-area-inset-top));width:auto;margin:0 var(--m) 28px;grid-template-columns:2fr .8fr 1fr 1fr 1fr 1fr;box-shadow:0 0 0 12px var(--parede),-12px 0 0 12px var(--parede),12px 0 0 12px var(--parede);transition:background-color .8s,top .35s}
+  [data-desce] .ideias .planta{top:calc(12px + env(safe-area-inset-top))}
+  .ideias .planta a{font-size:12.5px}
+  .comodo{display:block;order:2;min-height:0;padding:0 var(--m) 56px;scroll-margin-top:160px}
+  .comodo.entrada{order:0;padding:96px var(--m) 32px}
+  .entrada-foto{display:none}
+  .comodo-texto,.entrada .comodo-texto{position:static;margin:0 0 22px;padding:0;gap:14px}
+  .anima section.comodo .comodo-texto{opacity:1;visibility:visible}
+  .ideias .galeria{display:flex;gap:10px}
+  .ideias .galeria button img{width:auto;height:100%;aspect-ratio:auto!important}
   .pilulas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--m)*-1);padding-inline:var(--m)}
   .pilulas::-webkit-scrollbar{display:none}
   .pilulas button{flex:none}
@@ -223,8 +309,9 @@ html:not(.anima) .pausa{display:none}
   .passos ol{display:block}.passos li{padding:18px 0}
   .mapa>a:first-child::before{background:linear-gradient(0deg,#e9e1d5 30%,#e9e1d500 52%),linear-gradient(180deg,#e9e1d5,#e9e1d500 18%)}
 }
-@media (max-width:360px){.cartaz-pe{margin:auto 16px 0}.cartaz .zap{padding-right:16px;gap:9px}.cartaz .zap-icone{width:36px;height:36px;padding:8px}}
+@media (max-width:360px){.ideias .planta a{font-size:11.5px}.cartaz-pe{margin:auto 16px 0}.cartaz .zap{padding-right:16px;gap:9px}.cartaz .zap-icone{width:36px;height:36px;padding:8px}}
 @media (max-height:520px) and (orientation:landscape){
+  .ideias .planta,[data-desce] .ideias .planta{position:relative;top:0}.comodo{scroll-margin-top:0}
   :root{--lw:min(34vw,300px);--ly:58px}
   .capa h1{font-size:min(9.4vh,4.4vw);max-width:none}.capa h1 em{display:inline}.capa-texto{padding-top:calc(var(--ly) + var(--lw)*.248 + 14px)}.capa-texto p{font-size:15px;margin:8px 0 12px;max-width:none}
   .capa .grande-botao{min-height:50px}.capa .zap-icone{width:38px;height:38px;padding:9px}

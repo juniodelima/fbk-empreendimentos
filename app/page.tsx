@@ -5,6 +5,7 @@ import { Detalhes } from "@/components/Detalhes";
 import { Endereco } from "@/components/Endereco";
 import { Foto } from "@/components/Foto";
 import { Logo } from "@/components/Logo";
+import { Planta } from "@/components/Planta";
 import { Rolagem } from "@/components/Rolagem";
 import { Rodape } from "@/components/Rodape";
 import { Topo } from "@/components/Topo";
@@ -22,8 +23,8 @@ export default function Home() {
         <section className="capa" id="inicio">
           <div className="capa-tela">
             <picture>
-              <source media="(max-aspect-ratio: 1/1)" srcSet="/fotos/cozinha-noite-celular.webp" />
-              <img src="/fotos/cozinha-noite.webp" alt="Cozinha planejada da FBK à noite, com a bancada iluminada" width={2400} height={1598} fetchPriority="high" />
+              <source media="(max-aspect-ratio: 1/1)" srcSet="/fotos/cozinha-dia-celular.webp" />
+              <img src="/fotos/cozinha-dia.webp" alt="Cozinha planejada da FBK em grafite e madeira, com a bancada iluminada" width={2400} height={1598} fetchPriority="high" />
             </picture>
             <div className="capa-logo"><Logo /></div>
             <div className="capa-texto">
@@ -49,6 +50,15 @@ export default function Home() {
             <p>Escolha por onde começar.</p>
           </div>
           <Carrossel />
+        </section>
+
+        <section className="passeio" id="ideias">
+          <div className="titulo" data-surge>
+            <h2>Passeie pela casa <em>e junte ideias.</em></h2>
+            <p>Toque em um cômodo <strong>e veja como ele pode ficar.</strong></p>
+          </div>
+          <Planta fotos pagina="/ideias/" />
+          <div className="centro"><a className="botao" href="/ideias/">Ver ideias para cada cômodo</a></div>
         </section>
 
         <Detalhes />
@@ -96,7 +106,7 @@ export default function Home() {
 
         <section className="despedida" id="contato">
           <Foto f="sala-noite" />
-          <div><h2>Seu próximo ambiente <em>começa com uma conversa.</em></h2><p>Mande uma planta, uma foto <strong>ou só uma ideia.</strong></p><Zap className="grande-botao pulsa">Conversar no WhatsApp</Zap></div>
+          <div><h2>Seu próximo ambiente <em>começa com uma conversa.</em></h2><p>Mande uma planta, uma foto <strong>ou só uma ideia.</strong></p><Zap className="grande-botao pulsa">Solicitar orçamento</Zap></div>
         </section>
       </main>
       <Rodape />

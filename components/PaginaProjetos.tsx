@@ -3,6 +3,7 @@ import { Galeria } from "./Galeria";
 import { Rodape } from "./Rodape";
 import { Rolagem } from "./Rolagem";
 import { Topo } from "./Topo";
+import { Voltar } from "./Voltar";
 import { Zap } from "./Zap";
 import { fotos, type NomeFoto } from "@/conteudo";
 
@@ -31,6 +32,7 @@ export function PaginaProjetos() {
       <Topo />
       <main id="conteudo" className="pagina escuro">
         <div className="pagina-topo">
+          <Voltar />
           <h1>Projetos e ambientes</h1>
           <p>Da cozinha de casa à recepção de hospital. Toque em qualquer foto para ampliar.</p>
         </div>
@@ -44,10 +46,10 @@ export function PaginaProjetos() {
             </div>
           </section>
         ))}
-        <div className="pagina-fim"><h2>O próximo pode ser o seu.</h2><Zap className="grande-botao pulsa" msg="Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.">Conversar no WhatsApp</Zap></div>
+        <div className="pagina-fim"><h2>O próximo pode ser o seu.</h2><Zap className="grande-botao pulsa" msg="Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.">Solicitar orçamento</Zap><Voltar /></div>
       </main>
       <Rodape />
-      <Convite />
+      <Convite interna />
       <Rolagem />
     </>
   );

@@ -41,6 +41,10 @@ export const fotos = {
   "gourmet-grafite": { src: "gourmet-grafite", alt: "Área gourmet em grafite com churrasqueira embutida", w: 736, h: 1308 },
   "gourmet-tijolo": { src: "gourmet-tijolo", alt: "Área gourmet com parede de tijolo, armários em grafite e mesa de madeira", w: 736, h: 1232 },
   "corredor-led": { src: "corredor-led", alt: "Painel de madeira com linhas de luz embutidas", w: 736, h: 1104 },
+  "bar-tacas": { src: "bar-tacas", alt: "Prateleiras suspensas do bar com taças e cristais", w: 700, h: 730 },
+  "bar-adega": { src: "bar-adega", alt: "Móvel curvo do bar com adegas embutidas", w: 700, h: 650 },
+  "closet-prateleiras": { src: "closet-prateleiras", alt: "Prateleiras altas do closet ao lado do espelho", w: 510, h: 650 },
+  "closet-gavetas": { src: "closet-gavetas", alt: "Gaveteiro do closet com frentes lisas", w: 510, h: 650 },
 } satisfies Record<string, Foto>;
 
 export type NomeFoto = keyof typeof fotos;
@@ -56,6 +60,17 @@ export const ambientes: Ambiente[] = [
   { nome: "Lavanderias", foto: "lavanderia-pedra", frase: ["Até a rotina", "fica bonita."], curto: "Cada cesto, produto e máquina com o seu espaço.", msg: quero("uma lavanderia planejada") },
   { nome: "Bares e adegas", foto: "casa-bar", frase: ["Receber bem", "começa no bar."], curto: "Curvas, vidro e luz no lugar certo.", msg: quero("um bar ou adega") },
   { nome: "Empresas", foto: "ferri-balcao", frase: ["Sua marca fala", "antes de você."], curto: "Balcões, expositores e recepções que recebem bem.", msg: quero("móveis para a minha empresa") },
+];
+
+/** Cômodos da planta e da página de ideias. A ordem define o lugar de cada um na planta ("planta" em estilo.css). */
+export const comodos: { id: string; nome: string; texto: string; botao: string; msg: string; f: NomeFoto[] }[] = [
+  { id: "cozinha", nome: "Cozinha", texto: "Desenhada a partir da sua rotina: onde você prepara, onde guarda e por onde a família passa.", botao: "Quero minha cozinha", msg: quero("uma cozinha planejada"), f: ["cozinha-dia", "cozinha-madeira", "cozinha-torre", "cozinha-cinza"] },
+  { id: "sala", nome: "Sala", texto: "O painel esconde os fios, o rack guarda o que não precisa aparecer e a luz faz o resto.", botao: "Quero minha sala", msg: quero("uma sala planejada"), f: ["sala-sofa", "sala-alta", "sala-noite", "sala", "sala-clara", "jantar", "casa-aparador"] },
+  { id: "bar", nome: "Bar", texto: "O canto da casa que faz a visita perguntar quem fez. Curvas, vidro e luz no lugar certo.", botao: "Quero meu bar", msg: quero("um bar ou adega"), f: ["casa-bar", "bar-tacas", "bar-adega"] },
+  { id: "area-gourmet", nome: "Área gourmet", texto: "Bancada, armários e churrasqueira juntos, para quem cozinha participar da conversa.", botao: "Quero minha área gourmet", msg: quero("uma área gourmet"), f: ["gourmet-churrasqueira", "gourmet-tijolo", "gourmet-grafite"] },
+  { id: "lavanderia", nome: "Lavanderia", texto: "Cada cesto, produto e máquina ganha o seu espaço, e a bancada fica livre.", botao: "Quero minha lavanderia", msg: quero("uma lavanderia planejada"), f: ["lavanderia-pedra", "lavanderia-torre", "lavanderia-porta"] },
+  { id: "closet", nome: "Closet", texto: "Dividido conforme o que você realmente guarda, para a manhã começar mais leve.", botao: "Quero meu closet", msg: quero("um closet planejado"), f: ["casa-closet", "closet-prateleiras", "closet-gavetas"] },
+  { id: "quarto", nome: "Quarto", texto: "Painel, cabeceira, armário e penteadeira pensados como um conjunto só, na medida exata da parede.", botao: "Quero meu quarto", msg: quero("um quarto planejado"), f: ["quarto-ripado", "quarto-claro", "quarto-cabeceira"] },
 ];
 
 export const projetos: { id: string; nome: string; tipo: string; itens: string; foto: NomeFoto }[] = [

@@ -15,14 +15,16 @@ export function Rolagem() {
     const anima = raiz.classList.contains("anima");
     const capa = document.querySelector<HTMLElement>(".capa");
     const secoes = [...document.querySelectorAll<HTMLElement>("main section[id]")];
+    const ideias = !!document.querySelector(".ideias");
     let id = 0, antes = scrollY, secao = "";
 
     // Marca a seção atual na barra do celular e nos filtros da página de projetos
     const marcar = (nova: string) => {
       if (nova === secao) return;
       secao = nova;
-      const naBarra = document.querySelector(".pagina") ? "projetos" : nova;
-      document.querySelectorAll<HTMLElement>(".barra [data-secao],.filtros a").forEach((a) => {
+      const naBarra = ideias ? "ideias" : document.querySelector(".pagina") ? "projetos" : nova;
+      if (ideias) raiz.dataset.comodo = nova;
+      document.querySelectorAll<HTMLElement>(".barra [data-secao],.filtros a,.ideias .planta a").forEach((a) => {
         const atual = a.dataset.secao ? a.dataset.secao === naBarra : a.getAttribute("href") === "#" + nova;
         a.toggleAttribute("data-atual", atual);
         if (atual) centralizar(a);
@@ -33,7 +35,9 @@ export function Rolagem() {
       const y = Math.max(0, scrollY), h = innerHeight;
       raiz.toggleAttribute("data-rolou", y > 40);
       if (Math.abs(y - antes) > 6) { raiz.toggleAttribute("data-desce", y > antes && y > 300); antes = y; }
-      marcar(secoes.find((s) => { const r = s.getBoundingClientRect(); return r.top <= h / 2 && r.bottom > h / 2; })?.id ?? "");
+      // Na página de ideias o cômodo só vira o atual quando já está no alto da tela
+      const linha = ideias ? Math.max(h * 0.3, 245) : h / 2;
+      marcar(secoes.find((s) => { const r = s.getBoundingClientRect(); return r.top <= linha && r.bottom > linha; })?.id ?? "");
       if (!capa) return;
       // --t vai de 0 (logo grande no centro) a 1 (logo no menu) enquanto a capa está parada na tela
       const parada = capa.offsetHeight - h;

@@ -23,6 +23,7 @@ Falta: páginas por serviço, sitemap e endereço definitivo (dependem do domín
 | Demais textos | `app/page.tsx`, `components/Detalhes.tsx` e `components/PaginaProjetos.tsx` |
 | Fotos | `public/fotos/` (mantenha o mesmo nome) |
 | Cores e tamanhos | `app/estilo.css` (visual) e `app/base.css` (peças gerais) |
+| Fotos e frases da página de ideias | `conteudo.ts`, `comodos` |
 | Velocidade do carrossel | `components/Carrossel.tsx`, `VELOCIDADE` |
 
 ## Como publicar

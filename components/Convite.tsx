@@ -12,7 +12,7 @@ const ler = (k: string) => { try { return sessionStorage.getItem(k); } catch { r
 const gravar = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch {} };
 
 /** Botão flutuante com balão de mensagem e janela de convite para o WhatsApp. */
-export function Convite() {
+export function Convite({ interna = false }: { interna?: boolean }) {
   const janela = useRef<HTMLDialogElement>(null);
   const [balao, setBalao] = useState<"" | "digitando" | "mensagem">("");
 
@@ -55,7 +55,7 @@ export function Convite() {
   const puxar = useMemo(() => puxarParaFechar(() => janela.current?.close()), []);
   return (
     <>
-      <Barra />
+      <Barra interna={interna} />
       <div className="flutuante">
         {balao && (
           <div className="balao" data-fase={balao}>
