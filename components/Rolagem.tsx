@@ -16,6 +16,8 @@ export function Rolagem() {
     const flutuam = [...document.querySelectorAll<HTMLElement>("[data-flutua]")];
     const anima = raiz.classList.contains("anima");
     const faixas = [...document.querySelectorAll<HTMLElement>("[data-faixa]")];
+    // No computador a faixa já abre com cartões dos dois lados
+    for (const f of faixas) if (f.dataset.comeca && matchMedia("(min-width:861px)").matches && rola(f)) { const e = f.children[+f.dataset.comeca] as HTMLElement; f.scrollTo({ left: e.offsetLeft - (f.clientWidth - e.offsetWidth) / 2, behavior: "instant" }); }
     const secoes = [...document.querySelectorAll<HTMLElement>("main section[id]")];
     let id = 0, antes = scrollY, secao = "";
 
@@ -67,6 +69,8 @@ export function Rolagem() {
     };
     const pedir = () => { id ||= requestAnimationFrame(medir); };
     medir();
+    // Quem chega por um link com # já abre na seção; depois disso os saltos são suaves
+    const pronto = setTimeout(() => raiz.setAttribute("data-pronto", ""), 700);
     addEventListener("scroll", pedir, { passive: true });
     addEventListener("resize", pedir);
     faixas.forEach((f) => f.addEventListener("scroll", pedir, { passive: true }));
@@ -82,7 +86,7 @@ export function Rolagem() {
     // Blocos que surgem quando entram na tela
     const surge = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visto"); surge.unobserve(e.target); } }), { rootMargin: "0px 0px -18% 0px" });
     document.querySelectorAll("[data-surge]").forEach((e) => surge.observe(e));
-    return () => { surge.disconnect(); removeEventListener("scroll", pedir); removeEventListener("resize", pedir); faixas.forEach((f) => f.removeEventListener("scroll", pedir)); cancelAnimationFrame(id); obs.disconnect(); };
+    return () => { clearTimeout(pronto); surge.disconnect(); removeEventListener("scroll", pedir); removeEventListener("resize", pedir); faixas.forEach((f) => f.removeEventListener("scroll", pedir)); cancelAnimationFrame(id); obs.disconnect(); };
   }, []);
   return null;
 }

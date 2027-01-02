@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
-import { Convite } from "@/components/Convite";
-import { Galeria } from "@/components/Galeria";
-import { Rodape } from "@/components/Rodape";
-import { Rolagem } from "@/components/Rolagem";
-import { Topo } from "@/components/Topo";
-import { Zap } from "@/components/Zap";
+import { Convite } from "./Convite";
+import { Galeria } from "./Galeria";
+import { Rodape } from "./Rodape";
+import { Rolagem } from "./Rolagem";
+import { Topo } from "./Topo";
+import { Zap } from "./Zap";
 import { fotos, type NomeFoto } from "@/conteudo";
+import type { Versao } from "@/site.config";
 
-export const metadata: Metadata = {
+export const dadosProjetos = {
   title: "Projetos de Móveis Planejados em Brasília | FBK",
   description: "Veja cozinhas, salas, closets e os projetos da FBK para Divino Fogão, Ferri e Hospital Total Health. Móveis de alto padrão em Brasília.",
 };
@@ -18,13 +18,16 @@ const grupos: { id: string; nome: string; texto: string; f: NomeFoto[]; video?: 
   { id: "divino-fogao", nome: "Divino Fogão", texto: "Balcões ripados, buffet e madeira até o teto, para levar o clima de fazenda para dentro do shopping.", f: ["divino-loja", "divino-buffet", "divino-teto", "divino-fachada"] },
   { id: "total-health", nome: "Hospital Total Health", texto: "Painéis, divisória vazada e o mobiliário do quarto, em madeira, para receber bem quem precisa de cuidado.", f: ["total-quarto"], video: { arquivo: "total-health", alt: "Vídeo da recepção do Hospital Total Health com painéis, balcão e divisória de madeira" } },
   { id: "empresas", nome: "Escritórios e áreas de apoio", texto: "Ambientes de trabalho que funcionam no dia a dia e representam a empresa.", f: ["escritorio", "empresa-armarios"] },
+  { id: "ideias-cozinhas", nome: "Ideias para cozinhas", texto: "Imagens de referência para começar a conversa. Gostou de alguma? Mande para a FBK e a gente desenha a sua.", f: ["cozinha-madeira", "cozinha-torre", "cozinha-cinza"] },
+  { id: "ideias-salas-quartos", nome: "Ideias para salas e quartos", texto: "Referências de painéis, ripados e luz embutida, para você descobrir o que combina com a sua casa.", f: ["sala-sofa", "quarto-ripado", "sala-noite", "quarto-claro", "sala-alta", "sala-clara", "quarto-cabeceira", "corredor-led"] },
+  { id: "ideias-gourmet-lavanderia", nome: "Ideias para área gourmet e lavanderia", texto: "Referências para os cômodos que mais trabalham na casa e quase nunca ganham projeto.", f: ["gourmet-churrasqueira", "lavanderia-pedra", "gourmet-tijolo", "gourmet-grafite", "lavanderia-torre", "lavanderia-porta"] },
 ];
 
-export default function Projetos() {
+export function PaginaProjetos({ v }: { v: Versao }) {
   return (
     <>
       <a className="pular" href="#conteudo">Ir para o conteúdo</a>
-      <Topo />
+      <Topo v={v} />
       <main id="conteudo" className="pagina escuro">
         <div className="pagina-topo">
           <h1>Projetos da FBK</h1>
@@ -43,7 +46,7 @@ export default function Projetos() {
         <div className="pagina-fim"><h2>O próximo pode ser o seu.</h2><Zap className="grande-botao pulsa" msg="Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.">Conversar no WhatsApp</Zap></div>
       </main>
       <Rodape />
-      <Convite />
+      <Convite v={v} />
       <Rolagem />
     </>
   );

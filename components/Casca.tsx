@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
+import { duvidas } from "@/conteudo";
 import { DesenhoZap } from "@/components/Zap";
 import { site } from "@/site.config";
-import "./globals.css";
 
 const titulo = "Móveis Planejados de Alto Padrão em Brasília | FBK";
 const descricao = "Móveis planejados sob medida em Brasília. A FBK atendeu Divino Fogão, Ferri e Total Health e agora leva o alto padrão à sua casa. Fale com a FBK.";
 
-export const metadata: Metadata = {
+export const dados: Metadata = {
   title: titulo,
   description: descricao,
   ...(site.dominio && { metadataBase: new URL(site.dominio), alternates: { canonical: "/" } }),
   openGraph: { title: titulo, description: descricao, locale: "pt_BR", type: "website", siteName: "FBK" },
 };
-export const viewport: Viewport = { themeColor: "#15100c", viewportFit: "cover" };
+/** As versões 2 e 3 são provas para a FBK escolher: ficam fora do Google. */
+export const dadosProva: Metadata = { ...dados, alternates: undefined, robots: { index: false, follow: true } };
+export const tela = (cor: string): Viewport => ({ themeColor: cor, viewportFit: "cover" });
 
 const negocio = {
   "@context": "https://schema.org",
@@ -30,12 +32,15 @@ const negocio = {
   ...(site.email && { email: site.email }),
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export function DadosDuvidas() {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: duvidas.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }) }} />;
+}
+
+export function Casca({ children, fontes }: { children: React.ReactNode; fontes: string[] }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        <link rel="preload" href="/fonts/bodoni.woff2" as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href="/fonts/montserrat.woff2" as="font" type="font/woff2" crossOrigin="" />
+        {fontes.map((f) => <link key={f} rel="preload" href={`/fonts/${f}.woff2`} as="font" type="font/woff2" crossOrigin="" />)}
         <script dangerouslySetInnerHTML={{ __html: 'matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.add("anima")' }} />
       </head>
       <body>

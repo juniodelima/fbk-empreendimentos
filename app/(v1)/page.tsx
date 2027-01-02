@@ -1,12 +1,14 @@
 import { Convite } from "@/components/Convite";
+import { DadosDuvidas } from "@/components/Casca";
+import { Endereco } from "@/components/Endereco";
 import { Logo } from "@/components/Logo";
 import { IrParaPasso, Rolagem } from "@/components/Rolagem";
 import { Rodape } from "@/components/Rodape";
 import { Topicos } from "@/components/Topicos";
 import { Topo } from "@/components/Topo";
 import { Zap } from "@/components/Zap";
-import { ambientes, duvidas, etapas, fotos, type NomeFoto } from "@/conteudo";
-import { linkMapa, linkRota, linkWaze, linkWhatsApp, site } from "@/site.config";
+import { ambientes, duvidas, empresariais, etapas, fabrica, fotos, topicos, type NomeFoto } from "@/conteudo";
+import { site } from "@/site.config";
 
 const Foto = ({ f, className }: { f: NomeFoto; className?: string }) => (
   <img className={className} src={`/fotos/${f}.webp`} alt={fotos[f].alt} width={fotos[f].w} height={fotos[f].h} loading="lazy" />
@@ -18,18 +20,6 @@ const Cozinha = ({ v, alt = "", cedo }: { v: "dia" | "noite"; alt?: string; cedo
   </picture>
 );
 
-const empresariais = [
-  { id: "ferri", nome: "Ferri", tipo: "Loja", itens: "Estante, balcão e vitrine", foto: "ferri-estante" },
-  { id: "divino-fogao", nome: "Divino Fogão", tipo: "Restaurante", itens: "Balcões, buffet e teto", foto: "divino-buffet" },
-  { id: "total-health", nome: "Total Health", tipo: "Hospital", itens: "Recepção e quartos", foto: "total-painel" },
-  { id: "empresas", nome: "Escritórios", tipo: "Corporativo", itens: "Reunião e armários", foto: "escritorio" },
-];
-const topicos: [string, string][] = [
-  ["Feito só para você", "Nada de módulo de catálogo. O móvel nasce do seu espaço, da sua rotina e do seu gosto."],
-  ["Escolhido por quem exige muito", "Divino Fogão, Ferri e Hospital Total Health têm móveis da FBK, em lugares de uso intenso."],
-  ["Do desenho ao pós-venda", "Projeto, medição, fabricação, montagem e pós-venda. Você resolve tudo com a FBK."],
-  ["Uma pessoa cuida do seu projeto", `${site.responsavel} acompanha você do primeiro desenho ao check-list de entrega.`],
-];
 /** Recortes da foto que se encaixam, um por etapa: esquerda, topo, largura e altura em %. */
 const pecas = [[0, 0, 34, 38], [34, 0, 32, 30], [66, 0, 34, 42], [0, 38, 34, 30], [34, 30, 32, 38], [66, 42, 34, 26], [0, 68, 50, 32], [50, 68, 50, 32]];
 const mosaico: [NomeFoto, string, string][] = [["ferri-estante", "Ferri", "ferri"], ["divino-loja", "Divino Fogão", "divino-fogao"], ["total-quarto", "Hospital Total Health", "total-health"], ["casa-aparador", "Residencial", "casas"], ["ferri-balcao", "Ferri", "ferri"]];
@@ -41,7 +31,7 @@ export default function Home() {
       <Topo />
       <main id="conteudo">
         {/* 1. A cozinha acende */}
-        <section className="abertura" data-cena data-passos={2}>
+        <section className="abertura" id="inicio" data-cena data-passos={2}>
           <div className="preso">
             <Cozinha v="noite" cedo alt="Cozinha planejada da FBK em grafite e madeira, com luz embutida" />
             <Cozinha v="dia" cedo />
@@ -49,7 +39,7 @@ export default function Home() {
               <nav className="atalhos" aria-label="Projetos empresariais">
                 {empresariais.map((e) => (
                   <a key={e.id} href={`/projetos/#${e.id}`}>
-                    <img src={`/fotos/${e.foto}-mini.webp`} alt="" width={280} height={280} />
+                    <img src={`/fotos/${e.mini}-mini.webp`} alt="" width={280} height={280} />
                     <span><strong>{e.nome}</strong>{e.tipo}<br />{e.itens}</span>
                     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" /><path d="M12 20h15m-6-6 6 6-6 6" /></svg>
                   </a>
@@ -96,10 +86,12 @@ export default function Home() {
             <div className="amb-menu">
               <h2>O que a FBK faz</h2>
               <div className="amb-botoes">{ambientes.map((a, i) => <IrParaPasso key={a.nome} i={i} n={ambientes.length}>{a.nome}</IrParaPasso>)}</div>
+              <p className="nota">Algumas fotos são referências de estilo.</p>
             </div>
             <div className="amb-faixa" data-faixa>{ambientes.map((a, i) => (
               <article key={a.nome} className={"amb a" + i}>
-                <Foto f={a.foto} />
+                <Foto f={a.foto} className="amb-foto" />
+                {a.foto2 && <Foto f={a.foto2} className="amb-foto2" />}
                 <div><h3>{a.nome}</h3><p>{a.texto}</p><p className="itens">{a.itens}</p><Zap msg={a.msg}>{a.botao}</Zap></div>
               </article>
             ))}</div>
@@ -116,11 +108,7 @@ export default function Home() {
           </div>
           <div className="fabrica-texto">
             <p className="grande">{site.fabrica ? <>A FBK trabalha em parceria com a fábrica <strong>{site.fabrica}</strong>. Você tem o atendimento próximo de quem cuida de um projeto por vez, com a estrutura de uma indústria por trás.</> : "Você tem o atendimento próximo de quem cuida de um projeto por vez, com a estrutura de uma indústria por trás."}</p>
-            <div className="fabrica-itens">
-              <div><h3>Corte feito por máquina</h3><p>As chapas são movimentadas e cortadas por equipamento industrial, seguindo as medidas que você aprovou no caderno.</p></div>
-              <div><h3>Ferragem que trabalha todo dia</h3><p>Corrediças, aramados e dobradiças são a parte que você não vê e mais usa. Eles entram na conversa desde o projeto.</p></div>
-              <div><h3>Peça protegida até a sua casa</h3><p>Depois de prontas, as peças são separadas e embaladas antes de seguir para a montagem.</p></div>
-            </div>
+            <div className="fabrica-itens">{fabrica.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div>
             <Zap msg="Olá! Vi no site como a FBK produz e quero um orçamento.">Solicitar orçamento</Zap>
           </div>
         </section>
@@ -155,30 +143,7 @@ export default function Home() {
         </section>
 
         {/* 8. Endereço */}
-        <section className="endereco escuro" id="endereco">
-          <div className="endereco-texto" data-surge>
-            <h2>Venha conversar com a gente.</h2>
-            <img src="/fotos/edificio-pinheiro.webp" alt="Fachada espelhada do Edifício Pinheiro, com faixa azul e letreiro Pinheiro" width={678} height={450} loading="lazy" />
-            <p className="grande"><strong>{site.edificio}, Sala 103</strong><br />SIA Trecho 2, Lotes 1545 a 1595<br />{site.cidade}, {site.uf}</p>
-            <p>Procure o prédio espelhado de faixa azul, com o letreiro da Pinheiro na frente.</p>
-            <div className="acoes">
-              <a className="botao rota" href={linkRota} target="_blank" rel="noopener">Traçar rota</a>
-              <a className="ligacao" href={linkWaze} target="_blank" rel="noopener">Abrir no Waze</a>
-              <a className="ligacao" href={linkWhatsApp("Olá! Quero combinar uma visita ao escritório da FBK.")} target="_blank" rel="noopener">Combinar visita</a>
-            </div>
-          </div>
-          <div className="mapa">
-            <a href={linkMapa} target="_blank" rel="noopener">
-              <picture>
-                <source media="(max-width: 860px)" srcSet="/fotos/mapa-celular.webp" width={920} height={1120} />
-                <img src="/fotos/mapa.webp" alt="" width={1800} height={1650} loading="lazy" />
-              </picture>
-              <span className="mapa-pino" aria-hidden="true"><i /><svg viewBox="0 0 24 30"><path d="M12 0a12 12 0 0 0-12 12c0 8.500 12 18 12 18s12-9.500 12-18A12 12 0 0 0 12 0z" /><circle cx="12" cy="12" r="4.500" /></svg></span>
-              <span className="mapa-cartao"><span><strong>FBK Empreendimentos</strong>{site.edificio}, Sala 103</span><span className="botao">Abrir no Google Maps</span></span>
-            </a>
-            <a className="mapa-credito" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
-          </div>
-        </section>
+        <Endereco />
 
         {/* 9. Convite final */}
         <section className="fecho escuro" id="contato" data-surge>
@@ -190,7 +155,7 @@ export default function Home() {
       <Rodape />
       <Convite />
       <Rolagem />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: duvidas.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }) }} />
+      <DadosDuvidas />
     </>
   );
 }
