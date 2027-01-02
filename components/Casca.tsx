@@ -12,8 +12,6 @@ export const dados: Metadata = {
   ...(site.dominio && { metadataBase: new URL(site.dominio), alternates: { canonical: "/" } }),
   openGraph: { title: titulo, description: descricao, locale: "pt_BR", type: "website", siteName: "FBK" },
 };
-/** As versões 2 e 3 são provas para a FBK escolher: ficam fora do Google. */
-export const dadosProva: Metadata = { ...dados, alternates: undefined, robots: { index: false, follow: true } };
 export const tela = (cor: string): Viewport => ({ themeColor: cor, viewportFit: "cover" });
 
 const negocio = {

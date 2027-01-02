@@ -1,6 +1,5 @@
-/* Peças que as versões 2 e 3 dividem. As cores vêm das variáveis de cada versão. */
+/* Base: textos, menu, botões, janelas, página de projetos, mapa e rodapé. As cores vêm de estilo.css. */
 @font-face{font-family:Bodoni;src:url(/fonts/bodoni.woff2) format("woff2");font-weight:400 600;font-display:swap}
-@font-face{font-family:Montserrat;src:url(/fonts/montserrat.woff2) format("woff2");font-weight:400 600;font-display:swap}
 :root{--m:max(clamp(20px,5vw,96px),env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box;min-width:0}
 html[data-pronto]{scroll-behavior:smooth}
@@ -308,22 +307,7 @@ a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulati
   .mapa>a:first-child::before{background:radial-gradient(circle at 50% 50%,#d9a87726,#15100c00 30%),linear-gradient(0deg,#15100cfa 26%,#15100cd9 38%,#15100c00 50%),linear-gradient(180deg,var(--cacau),#241a1300 22%)}
   .mapa-cartao .botao{width:100%}
 }
-/* seletor de versões */
-.chave{display:flex;align-items:center;font-size:14px;font-weight:600;line-height:1}
-.chave a{display:grid;place-items:center;width:38px;height:44px;text-decoration:none;position:relative;isolation:isolate}
-.chave a::before{content:"";position:absolute;z-index:-1;inset:5px 2px;border-radius:99px;transition:background .25s}
-.chave a[aria-current]{color:#1c1612}
-.chave a[aria-current]::before{background:#f6f0e7}
-.chave a:not([aria-current]):hover::before{background:#f6f0e733}
-.chave{color:#f6f0e7;background:#15100cd9;border:1px solid #f6f0e73d;border-radius:99px}
-@media (min-width:861px) and (min-height:521px){
-  .chave{position:fixed;z-index:16;left:8px;top:50%;transform:translateY(-50%);flex-direction:column;width:46px;padding:0 0 4px}
-  .chave span{writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 0 6px;font-size:13px;font-weight:500}
-  :root{--m:max(clamp(64px,5vw,96px),env(safe-area-inset-left),env(safe-area-inset-right))}
-}
-@media (max-width:860px),(max-height:520px){.chave{padding:0 3px}.chave span{display:none}.topo{gap:12px}}
-@media (max-width:370px){.chave a{width:32px}.topo .logo{height:26px}.menu{padding:0 13px}}
-
+@media (min-width:861px) and (min-height:521px){:root{--m:max(clamp(48px,5vw,96px),env(safe-area-inset-left),env(safe-area-inset-right))}}
 .grupo{scroll-margin-top:28px}
 @media (min-width:861px){.rodape{grid-template-columns:auto minmax(14em,1fr) minmax(0,auto)}}
 @media (max-width:860px),(max-height:520px){

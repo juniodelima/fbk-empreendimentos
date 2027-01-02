@@ -10,6 +10,6 @@ export const DesenhoZap = () => (
 );
 
 /** Botão que abre o WhatsApp, com mensagem própria para cada lugar do site. */
-export function Zap({ children, msg, className = "" }: { children: React.ReactNode; msg?: string; className?: string }) {
-  return <a className={`botao zap ${className}`} href={linkWhatsApp(msg)} target="_blank" rel="noopener"><IconeZap />{children}</a>;
+export function Zap({ children, msg, className = "", foraDoTab }: { children: React.ReactNode; msg?: string; className?: string; foraDoTab?: boolean }) {
+  return <a className={`botao zap ${className}`} href={linkWhatsApp(msg)} target="_blank" rel="noopener" tabIndex={foraDoTab ? -1 : undefined}><IconeZap />{children}</a>;
 }

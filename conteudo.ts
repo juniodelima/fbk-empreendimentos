@@ -23,7 +23,7 @@ export const fotos = {
   "oficina": { src: "oficina", alt: "Galpão de produção com bancadas e máquinas de corte", w: 1600, h: 1193 },
   "escritorio": { src: "escritorio", alt: "Sala de reunião com mesa e cadeiras de madeira", w: 1200, h: 1600 },
   "empresa-armarios": { src: "empresa-armarios", alt: "Armários individuais com fechadura e luz de LED na base", w: 807, h: 1177 },
-  // Imagens de referência: ideias de ambiente, não são obras entregues pela FBK
+  // Fotos recebidas em 02/01/2027, com origem a confirmar
   "quarto-ripado": { src: "quarto-ripado", alt: "Quarto com painel de madeira, luz embutida e prateleiras iluminadas", w: 736, h: 920 },
   "quarto-claro": { src: "quarto-claro", alt: "Quarto com painel de madeira clara, ripado e criado-mudo curvo", w: 735, h: 900 },
   "quarto-cabeceira": { src: "quarto-cabeceira", alt: "Quarto com cabeceira estofada e painel de madeira iluminado", w: 595, h: 900 },
@@ -45,24 +45,25 @@ export const fotos = {
 
 export type NomeFoto = keyof typeof fotos;
 
-export type Ambiente = { nome: string; foto: NomeFoto; foto2?: NomeFoto; frase: [string, string]; curto: string; texto: string; itens: string; botao: string; msg: string };
+export type Ambiente = { nome: string; foto: NomeFoto; frase: [string, string]; curto: string; msg: string };
 const quero = (o: string) => `Olá! Vi o site da FBK e quero conversar sobre ${o}.`;
 export const ambientes: Ambiente[] = [
-  { nome: "Cozinhas", foto: "cozinha-madeira", foto2: "cozinha-torre", frase: ["Tudo à mão,", "nada sobrando."], curto: "Desenhada a partir de onde você prepara, guarda e passa.", texto: "Tudo ao alcance, nada sobrando. Desenhamos a cozinha a partir da sua rotina: onde você prepara, onde guarda e por onde a família passa.", itens: "Armários, gavetões, nichos iluminados, ilhas e bancadas", botao: "Quero minha cozinha", msg: quero("uma cozinha planejada") },
-  { nome: "Salas", foto: "sala-sofa", foto2: "sala-alta", frase: ["A sala que convida", "a ficar."], curto: "Painel, rack e luz resolvidos em um desenho só.", texto: "O painel esconde os fios, o rack guarda o que não precisa aparecer e a luz faz o resto. A parede principal da casa, resolvida em um desenho só.", itens: "Painéis de TV, racks, estantes, ripados e aparadores", botao: "Quero minha sala", msg: quero("uma sala planejada") },
-  { nome: "Quartos", foto: "quarto-ripado", foto2: "quarto-claro", frase: ["O dia termina", "bem aqui."], curto: "Cabeceira, painel e armário na medida exata da parede.", texto: "Painel, cabeceira, armário e penteadeira pensados como um conjunto só, na medida exata da parede.", itens: "Painéis com LED, cabeceiras, armários e penteadeiras", botao: "Quero meu quarto", msg: quero("um quarto planejado") },
-  { nome: "Closets", foto: "casa-closet", foto2: "casa-painel", frase: ["Um lugar certo", "para cada peça."], curto: "Dividido conforme o que você realmente guarda.", texto: "Um lugar certo para cada peça. O closet é dividido conforme o que você realmente guarda, e a manhã começa mais leve.", itens: "Portas de correr, espelhos, gaveteiros e araras", botao: "Quero meu closet", msg: quero("um closet planejado") },
-  { nome: "Área gourmet", foto: "gourmet-churrasqueira", foto2: "gourmet-tijolo", frase: ["O domingo já tem", "endereço."], curto: "Bancada, armários e churrasqueira no mesmo projeto.", texto: "Bancada, armários e churrasqueira no mesmo projeto, para quem cozinha participar da conversa em vez de ficar de costas para ela.", itens: "Bancadas, armários, painéis, mesas e nichos", botao: "Quero minha área gourmet", msg: quero("uma área gourmet") },
-  { nome: "Lavanderias", foto: "lavanderia-pedra", foto2: "lavanderia-torre", frase: ["Até a rotina", "fica bonita."], curto: "Cada cesto, produto e máquina com o seu espaço.", texto: "O menor cômodo costuma ser o que mais precisa de projeto. Cada cesto, produto e máquina ganha o seu espaço, e a bancada fica livre.", itens: "Armários altos, bancadas, nichos e torres para máquinas", botao: "Quero minha lavanderia", msg: quero("uma lavanderia planejada") },
-  { nome: "Bares e adegas", foto: "casa-bar", frase: ["Receber bem", "começa no bar."], curto: "Curvas, vidro e luz no lugar certo.", texto: "O canto da casa que faz a visita perguntar quem fez. Curvas, vidro e luz no lugar certo para receber bem.", itens: "Bares, adegas embutidas, cristaleiras e prateleiras suspensas", botao: "Quero meu bar", msg: quero("um bar ou adega") },
-  { nome: "Empresas", foto: "ferri-balcao", foto2: "divino-buffet", frase: ["Sua marca fala", "antes de você."], curto: "Balcões, expositores e recepções que recebem bem.", texto: "Balcões, expositores e recepções que apresentam a sua marca antes da primeira conversa.", itens: "Lojas, restaurantes, clínicas, hospitais e escritórios", botao: "Quero para minha empresa", msg: quero("móveis para a minha empresa") },
+  { nome: "Cozinhas", foto: "cozinha-madeira", frase: ["Tudo à mão,", "nada sobrando."], curto: "Desenhada a partir de onde você prepara, guarda e passa.", msg: quero("uma cozinha planejada") },
+  { nome: "Salas", foto: "sala-sofa", frase: ["A sala que convida", "a ficar."], curto: "Painel, rack e luz resolvidos em um desenho só.", msg: quero("uma sala planejada") },
+  { nome: "Quartos", foto: "quarto-ripado", frase: ["O dia termina", "bem aqui."], curto: "Cabeceira, painel e armário na medida exata da parede.", msg: quero("um quarto planejado") },
+  { nome: "Closets", foto: "casa-closet", frase: ["Um lugar certo", "para cada peça."], curto: "Dividido conforme o que você realmente guarda.", msg: quero("um closet planejado") },
+  { nome: "Área gourmet", foto: "gourmet-churrasqueira", frase: ["O domingo já tem", "endereço."], curto: "Bancada, armários e churrasqueira no mesmo projeto.", msg: quero("uma área gourmet") },
+  { nome: "Lavanderias", foto: "lavanderia-pedra", frase: ["Até a rotina", "fica bonita."], curto: "Cada cesto, produto e máquina com o seu espaço.", msg: quero("uma lavanderia planejada") },
+  { nome: "Bares e adegas", foto: "casa-bar", frase: ["Receber bem", "começa no bar."], curto: "Curvas, vidro e luz no lugar certo.", msg: quero("um bar ou adega") },
+  { nome: "Empresas", foto: "ferri-balcao", frase: ["Sua marca fala", "antes de você."], curto: "Balcões, expositores e recepções que recebem bem.", msg: quero("móveis para a minha empresa") },
 ];
 
-export const empresariais: { id: string; nome: string; tipo: string; itens: string; mini: string; foto: NomeFoto }[] = [
-  { id: "ferri", nome: "Ferri", tipo: "Loja", itens: "Estante, balcão e vitrine", mini: "ferri-estante", foto: "ferri-estante" },
-  { id: "divino-fogao", nome: "Divino Fogão", tipo: "Restaurante", itens: "Balcões, buffet e teto", mini: "divino-buffet", foto: "divino-loja" },
-  { id: "total-health", nome: "Total Health", tipo: "Hospital", itens: "Recepção e quartos", mini: "total-quarto", foto: "total-quarto" },
-  { id: "empresas", nome: "Escritórios", tipo: "Corporativo", itens: "Reunião e armários", mini: "escritorio", foto: "escritorio" },
+export const projetos: { id: string; nome: string; tipo: string; itens: string; foto: NomeFoto }[] = [
+  { id: "casa-completa", nome: "Casa completa", tipo: "Residencial", itens: "Cozinha, sala, bar, closet e quarto", foto: "cozinha-dia" },
+  { id: "ferri", nome: "Ferri", tipo: "Loja", itens: "Estante, balcão e vitrine", foto: "ferri-estante" },
+  { id: "divino-fogao", nome: "Divino Fogão", tipo: "Restaurante", itens: "Balcões, buffet e teto", foto: "divino-loja" },
+  { id: "total-health", nome: "Total Health", tipo: "Hospital", itens: "Recepção e quartos", foto: "total-quarto" },
+  { id: "empresas", nome: "Escritórios", tipo: "Corporativo", itens: "Reunião e armários", foto: "escritorio" },
 ];
 
 export const topicos: [string, string][] = [

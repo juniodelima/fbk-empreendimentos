@@ -31,8 +31,3 @@ export const linkWhatsApp = (mensagem = "Olá! Vi o site da FBK e quero conversa
 export const linkRota = `https://www.google.com/maps/dir/?api=1&destination=${site.geo.lat},${site.geo.lng}`;
 export const linkWaze = `https://waze.com/ul?ll=${site.geo.lat},${site.geo.lng}&navigate=yes`;
 export const linkMapa = `https://www.google.com/maps/search/?api=1&query=${site.geo.lat},${site.geo.lng}`;
-
-/** Enquanto a FBK escolhe o visual, o site mostra o seletor 1 2 3. Escolhida a versão, troque para false. */
-export const comparandoVersoes = true;
-export type Versao = 1 | 2 | 3;
-export const inicio = (v: Versao) => (v === 1 ? "/" : `/versao-${v}/`);

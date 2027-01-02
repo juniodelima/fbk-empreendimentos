@@ -1,31 +1,37 @@
 import { DadosDuvidas } from "@/components/Casca";
+import { Carrossel } from "@/components/Carrossel";
 import { Convite } from "@/components/Convite";
 import { Detalhes } from "@/components/Detalhes";
 import { Endereco } from "@/components/Endereco";
 import { Foto } from "@/components/Foto";
-import { IrParaPasso, Rolagem } from "@/components/Rolagem";
+import { Logo } from "@/components/Logo";
+import { Rolagem } from "@/components/Rolagem";
 import { Rodape } from "@/components/Rodape";
 import { Topo } from "@/components/Topo";
 import { Zap } from "@/components/Zap";
-import { ambientes, duvidas, empresariais, etapas, fabrica, topicos } from "@/conteudo";
+import { duvidas, etapas, fabrica, projetos, topicos } from "@/conteudo";
 import { site } from "@/site.config";
 
 export default function Home() {
   return (
     <>
       <a className="pular" href="#conteudo">Ir para o conteúdo</a>
-      <Topo v={2} />
+      <Topo />
       <main id="conteudo">
+        {/* A logo grande é a mesma do menu: ela encolhe e sobe conforme a rolagem (Rolagem.tsx e "capa" em estilo.css) */}
         <section className="capa" id="inicio">
-          <picture>
-            <source media="(max-aspect-ratio: 1/1)" srcSet="/fotos/cozinha-noite-celular.webp" />
-            <img src="/fotos/cozinha-noite.webp" alt="Cozinha planejada da FBK à noite, com a bancada iluminada" width={2400} height={1598} fetchPriority="high" />
-          </picture>
-          <div className="capa-texto">
-            <h1>Móveis planejados de alto padrão <em>em Brasília DF.</em></h1>
-            <p>Cada móvel desenhado para o seu espaço, <strong>do projeto à montagem.</strong></p>
+          <div className="capa-tela">
+            <picture>
+              <source media="(max-aspect-ratio: 1/1)" srcSet="/fotos/cozinha-noite-celular.webp" />
+              <img src="/fotos/cozinha-noite.webp" alt="Cozinha planejada da FBK à noite, com a bancada iluminada" width={2400} height={1598} fetchPriority="high" />
+            </picture>
+            <div className="capa-logo"><Logo /></div>
+            <div className="capa-texto">
+              <h1>Móveis planejados de alto padrão <em>em Brasília DF.</em></h1>
+              <p>Cada móvel desenhado para o seu espaço, <strong>do projeto à montagem.</strong></p>
+              <Zap className="grande-botao pulsa">Solicitar orçamento</Zap>
+            </div>
           </div>
-          <div className="capa-pe"><span>Casas, lojas, restaurantes e clínicas</span><Zap className="grande-botao pulsa">Solicitar orçamento</Zap></div>
         </section>
 
         <section className="sobre" id="empresa">
@@ -37,22 +43,12 @@ export default function Home() {
           <div className="sobre-itens">{topicos.map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</div>
         </section>
 
-        <section className="cartazes" id="ambientes" data-cena data-passos={ambientes.length}>
+        <section className="cartazes" id="ambientes">
           <div className="titulo" data-surge>
             <h2>Cada cômodo, <em>um projeto.</em></h2>
-            <p>Escolha por onde começar. <strong>Arraste para ver todos.</strong></p>
+            <p>Escolha por onde começar.</p>
           </div>
-          <div className="chips">{ambientes.map((a, i) => <IrParaPasso key={a.nome} i={i} n={ambientes.length}>{a.nome}</IrParaPasso>)}</div>
-          <div className="faixa" data-faixa data-comeca={2} tabIndex={0} role="region" aria-label="Ambientes">
-            {ambientes.map((a, i) => (
-              <article key={a.nome} className={"cartaz a" + i + (i % 2 ? " papel" : " noite")}>
-                <div className="cartaz-texto"><h3>{a.frase[0]} <em>{a.frase[1]}</em></h3><p>{a.curto}</p></div>
-                <Foto f={a.foto} />
-                <div className="cartaz-pe"><span>{a.nome}</span><Zap msg={a.msg}>Pedir o meu</Zap></div>
-              </article>
-            ))}
-          </div>
-          <p className="nota">Algumas fotos são referências de estilo.</p>
+          <Carrossel />
         </section>
 
         <Detalhes />
@@ -63,14 +59,14 @@ export default function Home() {
             <p>Loja, restaurante e hospital <strong>já escolheram a FBK.</strong></p>
           </div>
           <div className="obras-grade">
-            {empresariais.map((e) => (
-              <a key={e.id} href={`/versao-2/projetos/#${e.id}`}>
+            {projetos.map((e) => (
+              <a key={e.id} href={`/projetos/#${e.id}`}>
                 <div><Foto f={e.foto} /></div>
                 <h3>{e.nome}</h3><p>{e.tipo}. {e.itens}.</p>
               </a>
             ))}
           </div>
-          <div className="acoes"><Zap msg="Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.">Quero um projeto assim</Zap><a className="ligacao" href="/versao-2/projetos/">Ver todos os projetos</a></div>
+          <div className="acoes"><Zap msg="Olá! Vi os projetos no site da FBK e quero conversar sobre o meu.">Quero um projeto assim</Zap><a className="ligacao" href="/projetos/">Ver todos os projetos</a></div>
         </section>
 
         <section className="producao" id="fabrica">
@@ -96,7 +92,7 @@ export default function Home() {
           <div>{duvidas.map(([q, r]) => <details key={q} name="duvidas"><summary>{q}</summary><p>{r}</p></details>)}</div>
         </section>
 
-        <Endereco claro />
+        <Endereco />
 
         <section className="despedida" id="contato">
           <Foto f="sala-noite" />
@@ -104,7 +100,7 @@ export default function Home() {
         </section>
       </main>
       <Rodape />
-      <Convite v={2} />
+      <Convite />
       <Rolagem />
       <DadosDuvidas />
     </>

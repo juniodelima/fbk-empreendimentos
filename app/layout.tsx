@@ -1,8 +1,8 @@
-import { Casca, dadosProva, tela } from "@/components/Casca";
-import "../../estilos/comum.css";
-import "./v2.css";
+import { Casca, dados, tela } from "@/components/Casca";
+import "./base.css";
+import "./estilo.css";
 
-export const metadata = dadosProva;
+export const metadata = dados;
 export const viewport = tela("#1c1612");
 
 export default function Layout({ children }: { children: React.ReactNode }) {

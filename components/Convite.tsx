@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { linkWhatsApp, type Versao } from "@/site.config";
+import { linkWhatsApp } from "@/site.config";
 import { Barra } from "./Barra";
 import { puxarParaFechar } from "./puxar";
 import { IconeZap, Zap } from "./Zap";
@@ -12,7 +12,7 @@ const ler = (k: string) => { try { return sessionStorage.getItem(k); } catch { r
 const gravar = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch {} };
 
 /** Botão flutuante com balão de mensagem e janela de convite para o WhatsApp. */
-export function Convite({ v = 1 }: { v?: Versao }) {
+export function Convite() {
   const janela = useRef<HTMLDialogElement>(null);
   const [balao, setBalao] = useState<"" | "digitando" | "mensagem">("");
 
@@ -55,7 +55,7 @@ export function Convite({ v = 1 }: { v?: Versao }) {
   const puxar = useMemo(() => puxarParaFechar(() => janela.current?.close()), []);
   return (
     <>
-      <Barra v={v} />
+      <Barra />
       <div className="flutuante">
         {balao && (
           <div className="balao" data-fase={balao}>

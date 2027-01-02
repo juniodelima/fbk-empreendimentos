@@ -1,4 +1,4 @@
-import { inicio, linkWhatsApp, type Versao } from "@/site.config";
+import { linkWhatsApp } from "@/site.config";
 import { IconeZap } from "./Zap";
 
 const itens = [
@@ -9,9 +9,9 @@ const itens = [
 ];
 
 /** Barra de navegação do celular, sempre ao alcance do polegar. */
-export function Barra({ v }: { v: Versao }) {
+export function Barra() {
   const link = ([id, nome, href, d]: string[]) => (
-    <a key={id} href={inicio(v) + href} data-secao={id}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{nome}</a>
+    <a key={id} href={"/" + href} data-secao={id}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{nome}</a>
   );
   return (
     <nav className="barra" aria-label="Atalhos">
